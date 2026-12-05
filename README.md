@@ -1,644 +1,202 @@
 <p align="center">
-  <img src="assets/media/kline-orderbook-chart.png" alt="Kline Orderbook Chart — Candlestick with real-time orderbook heatmap, footprint chart, liquidation heatmap, and indicators" width="100%" />
+  <img src="https://raw.githubusercontent.com/tapedelta/kline-orderbook-chart/main/assets/media/kline-orderbook-chart.png" alt="Candlestick chart with orderbook depth heatmap, footprint and indicators rendered by kline-orderbook-chart" width="100%" />
 </p>
 
-<h1 align="center">Kline Orderbook Chart</h1>
+<h1 align="center">kline-orderbook-chart</h1>
 
 <p align="center">
-  <strong>The only chart library with built-in orderbook heatmap, footprint chart, and liquidation heatmap<br/>all in one <code>&lt;canvas&gt;</code>, powered by a native high-performance engine</strong>
+  Candlestick chart library for trading products, with an orderbook depth heatmap, footprint chart, volume profiles and order-flow indicators on one canvas.
 </p>
 
 <p align="center">
-  <a href="https://tapedelta.com/examples"><strong>▶ Live Demos</strong></a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
-  <a href="https://tapedelta.com/docs/charting-library/introduction"><strong>📖 Docs</strong></a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
-  <a href="https://app.tapedelta.com/trading/chart-terminal">Full App</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
-  <a href="#run-demo-locally">Run Demo Locally</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
-  <a href="https://discord.gg/buX2h5ZZm">Discord</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
-  <a href="https://x.com/mrDocTradingIO">X</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
-  <a href="mailto:support@tapedelta.com">Contact</a>
+  <a href="https://tapedelta.com/docs/charting-library/getting-started"><strong>Documentation</strong></a> ·
+  <a href="https://tapedelta.com/docs/charting-library/api-reference">API reference</a> ·
+  <a href="https://tapedelta.com/examples">Live demos</a> ·
+  <a href="https://tapedelta.com/chart-library/pricing">Pricing</a> ·
+  <a href="./CHANGELOG.md">Changelog</a>
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/kline-orderbook-chart"><img alt="npm version" src="https://img.shields.io/npm/v/kline-orderbook-chart?color=0a7cff&label=npm" /></a>
-  <a href="https://www.npmjs.com/package/kline-orderbook-chart"><img alt="npm downloads" src="https://img.shields.io/npm/dm/kline-orderbook-chart?color=0a7cff" /></a>
-  <img alt="bundle size" src="https://img.shields.io/badge/bundle-380KB_gzip-0a7cff" />
-  <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen" />
-  <img alt="framework agnostic" src="https://img.shields.io/badge/framework-agnostic-blueviolet" />
+  <img alt="dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen" />
   <img alt="license" src="https://img.shields.io/badge/license-commercial-orange" />
 </p>
 
-<p align="center">
-  <a href="https://tapedelta.com/examples"><img alt="Live Demos — run in your browser" src="https://img.shields.io/badge/LIVE_DEMOS-run_in_your_browser-0a7cff?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1Mi41OSA0OS42MSI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTQwLjQ1LDE1LjljMi4xOSwwLDQuMTcuODgsNS42LDIuMzEsMS40MywxLjQzLDIuMzIsMy40LDIuMzIsNS41OCwwLDQuMzYtMy41NSw3Ljg5LTcuOTIsNy44OWgtNS4wNHYtMTUuNzhoNS4wNFoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjkuNTIsNDcuMzJsLTEuNi0yOS4wOWMwLTIuNDUtLjk4LTQuOC0yLjcyLTYuNTNMMTUuNzUsMi4yOXYyNS4zM2MwLDMuOTUsMS40Niw3Ljc1LDQuMSwxMC42OWw5LjY2LDkuMDFaIi8%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTI5LjUyLDQ3LjMyYy0uOTgtLjkzLTYuNTUtNi4wOS03LjY5LTcuMTctMS44Mi0xLjczLTMuMTUtMi44Mi00LjY1LTUuOTktMS40LTIuOTUtMS4zMy01LjE3LTEuNC03Ljkxdi0xMC4zNGMyLjU1LDIuNTIsNi4yMiw0LjkxLDYuMzMsOS4xbC4xMSwzLjkzcy4wMi42Ni4wNC45NmMuMTQsMi4xNywzLjY3LDEwLjAzLDcuMjYsMTcuNDRaIi8%2BPC9zdmc%2B" /></a>
-</p>
-
-<p align="center">
-  <strong><a href="https://tapedelta.com/examples">Try 20+ interactive demos live in your browser →</a></strong><br/>
-  Kline · Orderbook Heatmap · Footprint · DOM Ladder · Volume Profile · CVD · RSI · Bar Replay · Mobile — real Binance data, no clone, no build step.
-</p>
-
-<p align="center">
-  📖 <strong>Full documentation:</strong> <a href="https://tapedelta.com/docs/charting-library/introduction"><code>tapedelta.com/docs/charting-library/introduction</code></a>
-</p>
-
 ---
 
-## The problem
-
-You need a candlestick chart that also renders **real-time orderbook depth as a heatmap** behind the candles. You search for "orderbook heatmap chart library" or "kline heatmap javascript" — and find nothing. Every existing charting library gives you candles OR a heatmap, never both rendered together in a single performant canvas.
-
-Building it yourself means months of work: Canvas rendering, depth matrix management, color mapping, scroll sync, zoom, crosshair, touch events, and performance optimization for hundreds of thousands of data points updating in real-time.
-
-**Kline Orderbook Chart solves this.** One npm install. One `<canvas>`. Candlesticks with orderbook heatmap, footprint chart, liquidation heatmap, and 12+ indicators — all rendered at 60 fps by a native high-performance engine.
-
----
-
-## See it in action
-
-<p align="center">
-  <img src="assets/media/heatmap-large-trades.png" alt="Candlestick chart with orderbook heatmap, large trade bubbles, and liquidation heatmap overlay" width="100%" />
-</p>
-
-<p align="center">
-  <em>BTC/USDT — Candlestick + Orderbook Heatmap + Large Trade Bubbles + Liquidation Heatmap + RSI with signals</em>
-</p>
-
-<p align="center">
-  <a href="https://tapedelta.com/docs/charting-library/orderbook-heatmap" title="Orderbook Heatmap docs — depth matrix protocol, real-time append, walls and color schemes">
-    <img src="assets/media/orderbook-depth-profile.png" alt="Real-time orderbook depth heatmap behind BTC/USDT candles with bid ask color map, side depth profile and labeled wall markers" width="100%" />
-  </a>
-</p>
-
-<p align="center">
-  <em>BTC/USDT — Orderbook depth heatmap rendered behind the candles, with side depth profile and labeled walls.</em><br/>
-  <sub>📖 API guide: <a href="https://tapedelta.com/docs/charting-library/orderbook-heatmap"><code>setHeatmap()</code>, <code>appendHeatmapColumn()</code>, walls &amp; color schemes →</a></sub>
-</p>
-
-<p align="center">
-  <img src="assets/media/footprint-chart.png" alt="Footprint chart with bid ask volume, delta, imbalance detection, and VRVP profile" width="100%" />
-</p>
-
-<p align="center">
-  <em>BTC/USDT — Footprint chart with bid/ask volume at every price level, POC, delta, VRVP profile panel</em>
-</p>
-
-<p align="center">
-  <img src="assets/media/footprint-basic.png" alt="Footprint order flow chart on BTC/USDT — bid vs ask volume per price level, delta histogram, POC and stacked imbalance markers" width="100%" />
-</p>
-
-<p align="center">
-  <em>Footprint order flow on BTC/USDT — buyer vs seller aggression at every price level, with delta histogram, Point of Control (POC) and stacked imbalance markers</em>
-</p>
-
-> **Video demos:** See the full interactive experience in the [`assets/media/`](assets/media/) folder — real-time orderbook heatmap streaming, drawing tools, theme switching, and more.
-
----
-
-## What makes this different
-
-### Orderbook Heatmap + Candlestick — in one chart
-
-No other charting library renders orderbook depth data as a heatmap layer behind candlesticks. This library takes a real-time depth matrix (price levels x time columns) and renders it as a color-mapped heatmap with adaptive intensity — while simultaneously drawing candles, volume, and all your indicators on top. One canvas, one render loop, zero lag.
-
-### Footprint Chart — built-in, not a plugin
-
-Bid/ask volume at every price level, rendered inline on each candle. Delta coloring, imbalance dot detection, POC (Point of Control) highlighting, and a full volume profile panel on the right side. This is the same visualization prop trading firms pay thousands for — now embeddable in any web app.
-
-### Liquidation Heatmap
-
-Estimated liquidation level clusters rendered as a heat overlay. See where leveraged positions are concentrated and where cascading liquidations may trigger — directly on the price chart.
-
-### Native Performance
-
-The entire computation pipeline — indicator math, heatmap color mapping, viewport transforms, hit testing — runs in a native-compiled engine. JavaScript only handles Canvas 2D draw calls via a zero-copy binary command protocol. The result:
-
-- **60 fps** with 100K+ candles and a 500x200 heatmap matrix updating in real-time
-- **~12 MB memory** at 50K candles (vs 50-120 MB for JS-only libraries)
-- **Near-zero GC pressure** — no jank from garbage collection pauses
-- **380 KB gzip** total bundle
-
-### Framework Agnostic
-
-Give it a `<canvas>` element. It works with React, Vue, Svelte, Angular, or vanilla JavaScript. No framework lock-in, no virtual DOM overhead.
-
----
-
-## Benchmark
-
-<p align="center">
-  <img src="assets/media/benchmark.png" alt="Kline Orderbook Chart — Native Engine Benchmark Results" width="100%" />
-</p>
-
-Real benchmark from the built-in performance suite, measured on a standard desktop (M-series Mac, Chrome):
-
-### Engine Init & Rendering
-
-| Metric | Result |
-|---|---|
-| **Engine init** | **6 ms** |
-| **Peak FPS** | **29,412 fps** |
-| **Render (all indicators)** | **0.10 ms/frame** |
-| **Benchmark score** | **95 / 100 — Exceptional** |
-
-### Candle Scaling (RSI + Volume enabled)
-
-| Candle count | FPS |
-|---|---|
-| 100 | 29,412 |
-| 500 | 11,905 |
-| 1K | 11,628 |
-| 5K | 11,905 |
-| 10K | 12,195 |
-| 25K | 11,628 |
-| 50K | 11,905 |
-| 100K | 11,628 |
-
-FPS stays above **11,000** even at 100K candles — essentially **zero performance degradation** at scale.
-
-### Render Breakdown (10K candles, 100 bars avg)
-
-| Component | Time |
-|---|---|
-| Candles | 0.045 ms |
-| RSI | 0.027 ms |
-| Volume | 0.081 ms |
-| Smart Ranges | 0.002 ms |
-| EMA Structure | 0.017 ms |
-| **Total** | **0.10 ms** |
-
-### Interaction Latency (10K candles, 200 bars avg)
-
-| Action | Latency |
-|---|---|
-| Pan | 0.11 ms |
-| Zoom | 0.11 ms |
-| Crosshair | 0.10 ms |
-
-Sub-millisecond response for all user interactions.
-
-### First Render Time
-
-| Candle count | Time |
-|---|---|
-| 100 | 0.3 ms |
-| 1K | 0.3 ms |
-| 10K | 2.1 ms |
-| 50K | 9.1 ms |
-
-50,000 candles render in **under 10 ms** on first load.
-
-### Real-Time Streaming Performance (10K candles, RSI + Volume, simulated WebSocket feed)
-
-| Operation | FPS | Latency |
-|---|---|---|
-| Kline tick update | 711 fps | 1.41 ms avg |
-| New candle append | 696 fps | 1.44 ms avg |
-| Heatmap update | 5,792 fps | 0.17 ms avg |
-| Combined stress | 653 fps | 1.53 ms avg |
-
-All real-time operations maintain **60+ fps** with headroom to spare. Heatmap updates run at nearly **6,000 fps**.
-
-### Full Indicator Stress Test (8 indicators: RSI + Volume + Smart Ranges + EMA + VRVP + OI + CVD + Large Trades)
-
-| Test | Result |
-|---|---|
-| Cold load + render | 57 fps, 17.98 ms/frame |
-| Sustained render | 6,135 fps, 0.16 ms/frame |
-| Tick + all indicators | 150 fps, 6.68 ms/frame |
-| Pan + all indicators | 4,950 fps, 0.20 ms/frame |
-
-Even with **8 indicators active simultaneously** on 10K candles, sustained rendering runs at **6,135 fps**.
-
----
-
-## Full Feature Set
-
-<table>
-<tr>
-<td width="50%">
-
-### Order Flow Visualization
-- **Orderbook Heatmap** — real-time depth matrix behind candles
-- **Footprint Chart** — bid/ask volume, delta, imbalance, POC
-- **Liquidation Heatmap** — leveraged position cluster overlay
-- **VRVP** — Visible Range Volume Profile
-- **TPO / Market Profile** — time-at-price distribution
-- **Large Trade Bubbles** — whale order visualization
-
-</td>
-<td width="50%">
-
-### Technical Indicators
-- **RSI** with divergence detection & pullback signals
-- **Open Interest** with delta tracking
-- **Cumulative Volume Delta (CVD)**
-- **Funding Rate** overlay
-- **EMA Structure** — multi-period trend strength
-- **Custom Indicator Plugin API** — build your own
-
-</td>
-</tr>
-<tr>
-<td>
-
-### Drawing & Interaction
-- 10+ tools: Trendline, Fibonacci, Channel, Pitchfork, Elliott Wave, Brush, Rectangle, Path, and more
-- Full JSON export/import for persistence
-- Multi-pane crosshair sync
-- Rich tooltip with OHLCV + indicator data
-- Bar replay mode
-
-</td>
-<td>
-
-### Core Charting
-- Candlestick, Heikin-Ashi, Line, Area chart types
-- Volume histogram with climax detection
-- Responsive time & price axes with auto-scaling
-- Dark, light, and fully custom themes
-- Smooth pan, pinch-zoom, mouse wheel zoom
-- Touch-optimized for mobile & tablet
-
-</td>
-</tr>
-</table>
-
----
-
-## Quick Start
-
-### Install
+## Install
 
 ```bash
 npm install kline-orderbook-chart
 ```
 
-### Basic usage
+With **Vite**, exclude the package from dependency pre-bundling so the dev server serves its engine file:
 
 ```javascript
-import { createChartBridge, prefetchEngine } from 'kline-orderbook-chart'
-
-// Pre-load engine for faster first render (optional)
-prefetchEngine()
-
-// Create chart
-const canvas = document.getElementById('chart')
-const chart = await createChartBridge(canvas, {
-  // Ed25519-signed token (JWS-compact). Omit, or pass 'trial', for a
-  // 14-day watermarked trial.
-  licenseKey: 'YOUR_LICENSE_TOKEN',
-})
-
-// Load data (six separate arrays)
-chart.setKlines(
-  [1710000000, 1710003600],   // timestamps (seconds)
-  [65200, 65600],             // opens
-  [65800, 66100],             // highs
-  [65100, 65400],             // lows
-  [65600, 65900],             // closes
-  [1234.5, 987.2],            // volumes
-)
-chart.setCandleInterval(3600)
-chart.setPrecision(1)
-
-// Enable indicators
-chart.enableVolume()
-chart.enableRsi()
-chart.setRsiPeriod(14)
-
-// Start rendering
-chart.start()
-
-// Real-time update
-ws.onmessage = (e) => {
-  const { k } = JSON.parse(e.data)
-  chart.updateLastKline(Math.floor(k.t / 1000), +k.o, +k.h, +k.l, +k.c, +k.v)
-}
+// vite.config.js
+export default { optimizeDeps: { exclude: ['kline-orderbook-chart'] } }
 ```
 
-### Enable orderbook heatmap
+Other bundlers and SSR frameworks: see [Getting Started → Bundlers](https://tapedelta.com/docs/charting-library/getting-started#bundlers).
+
+## Quick start
+
+```html
+<div style="width: 100%; height: 600px">
+  <canvas id="chart" style="width: 100%; height: 100%; display: block"></canvas>
+</div>
+```
 
 ```javascript
-const yStep = (priceMax - priceMin) / rows
-const xStep = (timeEnd - timeStart) / cols
+import { createChartBridge } from 'kline-orderbook-chart'
 
-chart.setHeatmap(
-  depthMatrix,     // Float64Array — flattened row-major
-  200,             // rows (price levels)
-  100,             // cols (time columns)
-  timeStart,       // timestamp of first column (seconds)
-  xStep,           // time interval between columns
-  priceMin,        // price of first row
-  yStep,           // price interval between rows
-)
-```
+async function main() {
+  const canvas = document.getElementById('chart')
+  const chart = await createChartBridge(canvas, { licenseKey: 'YOUR_LICENSE_KEY' })
 
----
+  const res = await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=1000')
+  const rows = await res.json()
 
-## Run Demo Locally
+  chart.setCandleInterval(300)            // seconds per candle
+  chart.setPrecision(1)
+  chart.setKlines(
+    rows.map(r => r[0] / 1000),           // Unix seconds
+    rows.map(r => +r[1]), rows.map(r => +r[2]),
+    rows.map(r => +r[3]), rows.map(r => +r[4]),
+    rows.map(r => +r[5]),
+  )
+  chart.enableVolume()
+  chart.start()
 
-Full-featured real-time demo with live market data from **Binance Futures** and **Bybit Linear** — orderbook heatmap, footprint chart, RSI, OI, drawing tools, and more:
-
-```bash
-git clone https://github.com/tapedelta/kline-orderbook-chart.git
-cd kline-orderbook-chart/demo
-npm install
-cd server && npm install && cd ..
-npm start
-```
-
-Open [http://localhost:5180](http://localhost:5180) — see [demo/README.md](demo/README.md) for full documentation.
-
-For the **full experience** with all features:
-
-**[app.tapedelta.com/trading/chart-terminal](https://app.tapedelta.com/trading/chart-terminal)**
-
----
-
-## Architecture
-
-```
-┌──────────────────────────────────────────────────────────────┐
-│  Your Application  (React / Vue / Svelte / Vanilla JS)       │
-│                                                              │
-│  ┌────────────────────────────────────────────────────────┐  │
-│  │  kline-orderbook-chart                                      │  │
-│  │                                                         │  │
-│  │  ┌───────────────────────────────────────────────────┐  │  │
-│  │  │  Native Engine (compiled)                           │  │  │
-│  │  │                                                   │  │  │
-│  │  │  Kline ─── Orderbook Heatmap ─── Footprint       │  │  │
-│  │  │  Viewport ── Indicators ── Drawings ── Axis       │  │  │
-│  │  │                                                   │  │  │
-│  │  │         ▼ Binary Command Buffer (zero-copy)       │  │  │
-│  │  └───────────────────────────────────────────────────┘  │  │
-│  │                         ▼                               │  │
-│  │  ┌───────────────────────────────────────────────────┐  │  │
-│  │  │  Canvas 2D Renderer (JS)                          │  │  │
-│  │  │  Dispatches binary opcodes → fillRect/stroke/text │  │  │
-│  │  └───────────────────────────────────────────────────┘  │  │
-│  └────────────────────────────────────────────────────────┘  │
-│                                                              │
-│  <canvas> ← one element, everything renders here             │
-└──────────────────────────────────────────────────────────────┘
-```
-
----
-
-## Native & Desktop (GPUI / Rust)
-
-The same engine core that powers the web package also builds as a **native
-Rust crate** — no browser, no canvas, no JavaScript runtime. Every frame the
-engine emits a renderer-agnostic **command buffer** (`FillRect`, `Line`,
-`Text`, `HeatmapWorld`, …); on the web a thin layer dispatches it to Canvas
-2D, and natively you dispatch the *same* buffer to your painter — **[GPUI](https://github.com/zed-industries/zed)**
-(the Rust UI framework behind the Zed editor), wgpu, or skia.
-
-```rust
-use chart_engine::{ChartEngine, render::Paint};
-
-let mut engine = ChartEngine::new(960.0, 600.0);
-engine.set_license(include_str!("../license.mrd").trim()); // native token: pl="any"
-engine.set_klines(&ts, &open, &high, &low, &close, &volume);
-
-for cmd in engine.commands() {           // walk the last frame
-    match cmd {
-        Paint::FillRect { x, y, w, h, color } => painter.fill_rect(x, y, w, h, color),
-        Paint::Line { x1, y1, x2, y2, color, line_width } => painter.line(x1, y1, x2, y2, color, line_width),
-        Paint::HeatmapWorld { .. } => painter.heatmap(cmd),  // depth / GEX raster
-        _ => {}
-    }
+  new ResizeObserver(() => chart.resize()).observe(canvas.parentElement)
 }
+
+main()
 ```
 
-- **One engine, two targets** — same candles, orderbook heatmap, footprint,
-  liquidation heatmap, GEX gamma heatmap, and 18+ indicators render
-  identically on the web and in a native window. You maintain one engine and
-  two thin dispatchers, not two charts.
-- **GPUI reference adapter** — a buildable `Paint` → GPUI mapping ships in the
-  repo, so you start from a working element instead of an empty `match`.
-- **Native licensing** — native builds use an Ed25519 token minted with
-  `pl:"any"`, which skips the web domain check.
-- **Licensed SDK, not source** — the native SDK is a precompiled engine binary
-  plus an open decoder/adapter, sold under the **same commercial licence as the
-  web build**. You licence the binary; the engine source is not sold. Delivered
-  through your licence, not crates.io.
+Live updates use `chart.updateLastKline(t, o, h, l, c, v)` for the forming bar and `chart.appendKline(...)` for a new bar. Call `chart.destroy()` when the component unmounts.
 
-**Read more:** [Native & Desktop (GPUI / Rust) docs](https://tapedelta.com/docs/charting-library/native-gpui)
-&bull; [Building a Native GPUI Chart in Rust — GEX Gamma Heatmap](https://tapedelta.com/blog/gpui-rust-charting-library-gex-heatmap)
+## License keys
 
----
+| Key | Result |
+|---|---|
+| None | Free tier: candles, volume and basic drawing tools, with a small brand mark. No expiry. |
+| Trial key | Every feature for 30 days, with a "Trial" badge. Get one at [tapedelta.com/chart-library/checkout?plan=trial](https://tapedelta.com/chart-library/checkout?plan=trial). |
+| Paid key | Your plan's features, no watermark, on the domains (web) or app platform (desktop, mobile) in the key. |
 
-## Framework Examples
+Keys are verified on the device; no network request is made. `createChartBridge` never rejects because of a license problem: an invalid key shows a notice on the canvas, an expired paid key keeps working for 7 days and then runs the free tier, and a string that is not a key (such as `'trial'`) runs the free tier. Details: [Licensing](https://tapedelta.com/docs/charting-library/licensing).
 
-<details>
-<summary><strong>React</strong></summary>
+## Features
+
+| Area | Included |
+|---|---|
+| Chart types | Candles, hollow candles, bars, footprint, Renko, TPO profile chart |
+| Order flow | Orderbook depth heatmap, footprint with stacked imbalances, liquidation heatmap, large trades, aggregated liquidations |
+| Oscillators | RSI |
+| Volume and profile | Volume, VRVP, TPO / Market Profile, CVD, VPIN |
+| Structure | EMA Structure, Gaussian VWAP Cloud, Smart Ranges |
+| Derivatives | Open Interest, Funding Rate |
+| Drawing | Basic tools on every plan; Fibonacci, positions, anchored VWAP, fixed-range profile, auto Elliott and chart patterns on Professional and above |
+| Custom indicators | JavaScript plugin API (Professional, Enterprise) |
+| Side panels | Orderbook · Depth Profile, DOM Ladder, Tick Stream, Time & Sales tape (Enterprise) |
+
+The library renders data you supply; it does not include market data, application UI (toolbars, settings dialogs, symbol search) or alert delivery. MACD, Stochastic and Bollinger Bands are not built in; they can be written with the custom indicator API.
+
+## Orderbook heatmap
+
+The depth matrix is row-major `[rows × cols]`: price rows from `yStart` upward, time columns from `xStart`.
+
+```javascript
+const matrix = new Float32Array(rows * cols)
+// matrix[r * cols + c] = resting size at price yStart + r * yStep, time xStart + c * xStep
+chart.setHeatmap(matrix, rows, cols, xStart, xStep, yStart, yStep)
+
+// each new snapshot: one value per price row
+chart.appendHeatmapColumn(column, snapshotTs, yStart, yStep)
+```
+
+## Footprint
+
+```javascript
+chart.setFootprintTickSize(10)
+chart.footprintEnsureLen(candleCount)
+// 5 numbers per trade: [barIndex, price, qty, isBuyerMaker (0|1), tsSec]
+chart.footprintAddTradeBatch(new Float64Array(flatTrades))
+chart.setChartType(1)        // 0 candles, 1 footprint, 2 Renko, 3 TPO
+```
+
+## Drawings
+
+```javascript
+chart.startDrawing('fib')                          // user places it
+const json = chart.exportDrawingsJson()            // save
+chart.importDrawingsJson(json)                     // restore
+chart.onDrawingComplete(() => save(chart.exportDrawingsJson()))
+```
+
+## React
 
 ```jsx
 import { useEffect, useRef } from 'react'
-import { createChartBridge, prefetchEngine } from 'kline-orderbook-chart'
+import { createChartBridge } from 'kline-orderbook-chart'
 
-prefetchEngine()
-
-function Chart({ licenseKey }) {
+export function Chart({ licenseKey, candles }) {
   const canvasRef = useRef(null)
   const chartRef = useRef(null)
 
   useEffect(() => {
-    let destroyed = false
-
-    createChartBridge(canvasRef.current, { licenseKey }).then(chart => {
-      if (destroyed) { chart.destroy(); return }
+    let cancelled = false
+    createChartBridge(canvasRef.current, { licenseKey }).then((chart) => {
+      if (cancelled) { chart.destroy(); return }
       chartRef.current = chart
-
-      fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=1000')
-        .then(r => r.json())
-        .then(raw => {
-          chart.setKlines(
-            raw.map(k => Math.floor(k[0] / 1000)),
-            raw.map(k => +k[1]), raw.map(k => +k[2]),
-            raw.map(k => +k[3]), raw.map(k => +k[4]), raw.map(k => +k[5]),
-          )
-          chart.setCandleInterval(300)
-          chart.setPrecision(1)
-          chart.enableVolume()
-          chart.start()
-        })
+      chart.start()
     })
-
-    return () => { destroyed = true; chartRef.current?.destroy() }
+    return () => { cancelled = true; chartRef.current?.destroy(); chartRef.current = null }
   }, [licenseKey])
 
-  return <canvas ref={canvasRef} style={{ width: '100%', height: '100%' }} />
+  useEffect(() => {
+    const chart = chartRef.current
+    if (chart && candles) chart.setKlines(candles.t, candles.o, candles.h, candles.l, candles.c, candles.v)
+  }, [candles])
+
+  return <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
 }
 ```
 
-See [full React guide](docs/examples/react.md) for hooks, resize handling, and WebSocket integration.
-</details>
+Vue, Svelte and resize handling: [framework integration](https://tapedelta.com/docs/charting-library/react-integration).
 
-<details>
-<summary><strong>Vue 3</strong></summary>
+## TypeScript
 
-```vue
-<template>
-  <canvas ref="el" style="width:100%;height:100%" />
-</template>
+The package ships `index.d.ts`. The methods declared there are the supported API, and the [API reference](https://tapedelta.com/docs/charting-library/api-reference) is generated from it. Other members visible on the runtime objects are internal.
 
-<script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { createChartBridge, prefetchEngine } from 'kline-orderbook-chart'
+## Performance
 
-prefetchEngine()
+Measured with the built-in benchmark suite on an Apple M-series Mac in Chrome, 10,000 candles:
 
-const el = ref(null)
-let chart = null
+| Measurement | Result |
+|---|---|
+| Engine start | 6 ms |
+| First render, 50,000 candles | 9.1 ms |
+| Render frame with volume and two indicators | 0.10 ms |
+| Pan / zoom / crosshair frame | 0.11 ms |
+| Live candle update | 1.4 ms |
+| Heatmap column update | 0.17 ms |
 
-onMounted(async () => {
-  chart = await createChartBridge(el.value, {
-    licenseKey: import.meta.env.VITE_TAPEDELTA_KEY,
-  })
+## Browser support
 
-  const res = await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=1000')
-  const raw = await res.json()
-  chart.setKlines(
-    raw.map(k => Math.floor(k[0] / 1000)),
-    raw.map(k => +k[1]), raw.map(k => +k[2]),
-    raw.map(k => +k[3]), raw.map(k => +k[4]), raw.map(k => +k[5]),
-  )
-  chart.setCandleInterval(300)
-  chart.setPrecision(1)
-  chart.enableVolume()
-  chart.start()
-})
+Chrome and Edge 90+, Firefox 90+, Safari 15.4+, iOS Safari 15+, Android Chrome 90+.
 
-onBeforeUnmount(() => chart?.destroy())
-</script>
-```
+## Native desktop
 
-See [full Vue guide](docs/examples/vue.md) for composables, theme switching, and drawing tools.
-</details>
+The same engine is available as a precompiled Rust library for native desktop apps (GPUI, wgpu, skia), under the same commercial license. See [Native & Desktop](https://tapedelta.com/docs/charting-library/native-gpui).
 
-<details>
-<summary><strong>Vanilla JS</strong></summary>
+## Versioning and support
 
-```html
-<canvas id="chart" style="width:100%;height:600px"></canvas>
-<script type="module">
-  import { createChartBridge, prefetchEngine } from 'kline-orderbook-chart'
-
-  prefetchEngine()
-
-  const chart = await createChartBridge(document.getElementById('chart'))
-
-  const res = await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=1000')
-  const raw = await res.json()
-  chart.setKlines(
-    raw.map(k => Math.floor(k[0] / 1000)),
-    raw.map(k => +k[1]), raw.map(k => +k[2]),
-    raw.map(k => +k[3]), raw.map(k => +k[4]), raw.map(k => +k[5]),
-  )
-  chart.setCandleInterval(300)
-  chart.setPrecision(1)
-  chart.enableVolume()
-  chart.start()
-</script>
-```
-</details>
-
----
-
-## Licensing
-
-Free 14-day trial included. **Native / Desktop (GPUI / Rust)** ships under the
-same commercial licence as the web build — a precompiled engine binary, not
-source (see [Native & Desktop docs](https://tapedelta.com/docs/charting-library/native-gpui)).
-Contact us for pricing and license options:
-
-<p align="center">
-  <a href="https://app.tapedelta.com/trading/chart-terminal">Try live demo</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
-  <a href="mailto:support@tapedelta.com"><strong>Contact for pricing &rarr;</strong></a>
-</p>
-
----
-
-## Documentation
-
-> **[📖 Read the full documentation at tapedelta.com/docs/charting-library](https://tapedelta.com/docs/charting-library/introduction)** — installable in 5 minutes, full API reference, framework integrations, and live runnable examples.
-
-The web docs are the canonical source. The Markdown copies below mirror the same content directly on GitHub for offline reading.
-
-### Tutorials
-
-| Guide | Web docs | GitHub mirror |
-|---|---|---|
-| Getting Started | [tapedelta.com/docs/charting-library/getting-started](https://tapedelta.com/docs/charting-library/getting-started) | [docs/guides/getting-started.md](docs/guides/getting-started.md) |
-| Core Concepts & Architecture | [tapedelta.com/docs/charting-library/introduction](https://tapedelta.com/docs/charting-library/introduction) | [docs/guides/architecture.md](docs/guides/architecture.md) |
-| Framework Integration | [tapedelta.com/docs/charting-library/react-integration](https://tapedelta.com/docs/charting-library/react-integration) | [docs/examples/framework-integration.md](docs/examples/framework-integration.md) |
-
-### Data & Chart Types
-
-| Guide | Web docs | GitHub mirror |
-|---|---|---|
-| Candlestick Data | [tapedelta.com/docs/charting-library/data-loading](https://tapedelta.com/docs/charting-library/data-loading) | [docs/guides/data.md](docs/guides/data.md) |
-| Orderbook Heatmap | [tapedelta.com/docs/charting-library/orderbook-heatmap](https://tapedelta.com/docs/charting-library/orderbook-heatmap) | [docs/guides/orderbook-heatmap.md](docs/guides/orderbook-heatmap.md) |
-| Footprint Chart | [tapedelta.com/docs/charting-library/footprint-chart](https://tapedelta.com/docs/charting-library/footprint-chart) | [docs/guides/footprint-chart.md](docs/guides/footprint-chart.md) |
-| Chart Aggregation | — | [docs/guides/chart-aggregation.md](docs/guides/chart-aggregation.md) |
-
-### Indicators & Analysis
-
-| Guide | Web docs | GitHub mirror |
-|---|---|---|
-| Built-in Indicators | [tapedelta.com/docs/charting-library/indicators](https://tapedelta.com/docs/charting-library/indicators) | [docs/guides/indicators.md](docs/guides/indicators.md) |
-| Custom Indicators | — | [docs/guides/custom-indicators.md](docs/guides/custom-indicators.md) |
-
-### Drawing & Interaction
-
-| Guide | Web docs | GitHub mirror |
-|---|---|---|
-| Drawing Tools | [tapedelta.com/docs/charting-library/drawing](https://tapedelta.com/docs/charting-library/drawing) | [docs/guides/drawings.md](docs/guides/drawings.md) |
-| Events & Tooltips | [tapedelta.com/docs/charting-library/events-and-tooltips](https://tapedelta.com/docs/charting-library/events-and-tooltips) | [docs/guides/tooltip.md](docs/guides/tooltip.md) |
-| Viewport & Interaction | [tapedelta.com/docs/charting-library/chart-instance](https://tapedelta.com/docs/charting-library/chart-instance) | [docs/guides/viewport-interaction.md](docs/guides/viewport-interaction.md) |
-
-### Configuration
-
-| Guide | Web docs | GitHub mirror |
-|---|---|---|
-| Theming | [tapedelta.com/docs/charting-library/theming-and-colors](https://tapedelta.com/docs/charting-library/theming-and-colors) | [docs/guides/themes.md](docs/guides/themes.md) |
-| Advanced Topics | [tapedelta.com/docs/charting-library/performance](https://tapedelta.com/docs/charting-library/performance) | [docs/guides/advanced.md](docs/guides/advanced.md) |
-
-### Reference
-
-| Guide | Web docs | GitHub mirror |
-|---|---|---|
-| API Reference | [tapedelta.com/docs/charting-library/introduction](https://tapedelta.com/docs/charting-library/introduction) | [docs/api/README.md](docs/api/README.md) |
-| [React Integration](docs/examples/react.md) | Hooks, resize, WebSocket |
-| [Vue 3 Integration](docs/examples/vue.md) | Composables, theme switching |
-
----
-
-## Browser Support
-
-Chrome 80+ &bull; Firefox 79+ &bull; Safari 15.2+ &bull; Edge 80+ &bull; Mobile Chrome &bull; Mobile Safari
-
-Requires ES2020.
-
----
-
-## Keywords
-
-`orderbook heatmap chart` · `kline heatmap` · `candlestick orderbook depth` · `footprint chart library` · `crypto chart heatmap` · `trading chart library` · `orderbook depth visualization` · `liquidation heatmap` · `volume profile chart` · `market depth chart javascript` · `real-time orderbook heatmap` · `kline orderbook chart` · `rust charting library` · `gpui chart` · `native rust chart` · `zed gpui chart` · `desktop trading chart`
-
----
+- The package follows [Semantic Versioning](https://semver.org/). Breaking changes to the declared API happen only in major versions and are listed in the [changelog](./CHANGELOG.md).
+- Support: <support@tapedelta.com>.
 
 ## License
 
-This is proprietary commercial software. A valid license key is required for production use.
-Free 14-day trial is available with watermark.
+Commercial software. Use requires a license from Tape Delta, except for the free tier described above. See [LICENSE](./LICENSE).
 
-See [LICENSE](./LICENSE) for full terms.
-
----
-
-<p align="center">
-  <sub>Native high-performance engine. Designed for traders who need to see the full order book.</sub><br/>
-  <sub>&copy; 2026 Tape Delta. All rights reserved.</sub>
-</p>
+© 2025–2026 Tape Delta. All rights reserved.

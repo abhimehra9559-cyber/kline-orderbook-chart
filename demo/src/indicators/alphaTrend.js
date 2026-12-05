@@ -19,7 +19,7 @@
  *
  *   import { registerAlphaTrend } from './indicators/alphaTrend.js'
  *
- *   const bridge = await createChartBridge(canvas, { licenseKey: 'trial' })
+ *   const bridge = await createChartBridge(canvas, { licenseKey: 'YOUR_LICENSE_KEY' })
  *   const id = registerAlphaTrend(bridge, { period: 14, coef: 1 })
  *
  *   // Later, from anywhere:

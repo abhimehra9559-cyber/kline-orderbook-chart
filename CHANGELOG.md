@@ -1,0 +1,508 @@
+# Changelog
+
+All notable changes to `kline-orderbook-chart` are documented here.
+This project follows [Semantic Versioning](https://semver.org/).
+
+---
+
+## 2.2.0 — Complete types, license handling, setup fixes
+
+### Added
+
+- RSI computes from the candles again: Wilder's RSI with an EMA 9 and a WMA 45
+  overlay, overbought / oversold zones at 80–90 and 10–20. `enableRsi()` no
+  longer needs a supplied state. Settings: `setRsiPeriod`, `setRsiShowWma`,
+  `setRsiShowEma`, `setRsiLineColor`, `setRsiLineWidth`.
+- Custom indicators (`addIndicator`) are included in the Professional plan.
+- Desktop and mobile license keys (`platform: 'desktop'` / `'mobile'`).
+  `chart.license` reports `platform`, `grace`, `graceEndsAt`, `warning`.
+
+### Removed from the supported API
+
+- Pullback Signals (`enableMrdPullback`, `setMrdPullbackStateJson` and related
+  methods) and the RSI state methods (`setRsiStateJson`, `applyRsiTickJson`,
+  `clearRsiState`, `isRsiStateDriven`). They are not declared in `index.d.ts`
+  and may change or disappear in any release.
+
+### Changed
+
+- `createChartBridge` no longer rejects because of the license. An invalid
+  key shows a notice on the canvas and logs one warning; read
+  `chart.license` for the state. Code that caught the rejection to detect an
+  expired trial should check `chart.license.expired` instead.
+- An expired paid key keeps every plan feature for 7 days, with a "Renew
+  license" badge, then runs the free tier with a "License expired" badge. In
+  2.1.0 an expired key replaced the chart with a notice. A trial still ends
+  on its expiry date.
+- Keys issued from 2026-12-05 are bound to a platform: a web key does not
+  run inside a desktop or mobile app (Electron, Tauri, Capacitor, Cordova,
+  React Native, `file://`), and a desktop or mobile key does not run on a
+  website. Both show "License invalid" with the reason in the console. Keys
+  issued earlier keep working as in 2.1 until they expire; renewals are issued
+  per platform at no extra cost.
+- A `licenseKey` that is not a signed key (for example `'trial'` or a
+  placeholder) now runs the free tier with a console notice. In 2.1.0 it
+  blocked the chart with "License invalid". Trial keys are signed keys issued
+  by Tape Delta.
+- The local trial timer is removed, so the library no longer writes cookies,
+  `localStorage` or IndexedDB entries.
+
+### Fixed
+
+- Candles loaded with `setKlines` before `setCandleInterval` were laid out
+  on a default interval and could fall outside the view. The interval is now
+  taken from the timestamps until `setCandleInterval` is called.
+- `addMarker` returns the marker id that `removeMarker` and `selectMarker`
+  take. It returned `undefined`.
+- `setCrosshairStyle` accepts `'dashed'`, `'solid'` and `'dotted'` as well as
+  `0`, `1`, `2`.
+- Color setters accept three-digit hex (`#fff`).
+- License expiry is read from `exp` as well as `e`, matching the engine.
+- The package contains every worker file the bundle loads.
+- When a bundler serves HTML instead of the engine file, the error names the
+  fix (Vite `optimizeDeps.exclude`). The non-streaming fallback requested the
+  engine file from a wrong path.
+
+### Types and documentation
+
+- `index.d.ts` declares the complete supported API and is checked against the
+  bundle on every release. Corrected declarations from 2.1.0:
+  - `setKlines(timestamps, open, high, low, close, volume)` takes six arrays.
+  - `setHeatmap(matrix, rows, cols, xStart, xStep, yStart, yStep)`; the
+    matrix is row-major with row 0 at the lowest price.
+  - `enableVolume()` and `enableRsi()` take no arguments; each indicator has
+    `disableX()` and `isXEnabled()`.
+  - `enableHeatmap` was declared but never existed; it is removed.
+  - Custom indicator ids are numbers.
+  TypeScript code written against the incorrect 2.1.0 declarations may need
+  these corrections; runtime behavior of those methods is unchanged.
+- Methods not declared in `index.d.ts` are internal.
+- `hasPremiumCompute`, listed in the 2.0.0 notes, was never available on the
+  chart object and is not part of the API.
+- Documentation rewritten against the shipped API, with an API reference
+  generated from `index.d.ts`:
+  https://tapedelta.com/docs/charting-library/api-reference
+
+---
+
+## 2.1.0 — GPU heatmap performance
+
+### Performance
+
+- The heatmap depth field now rasterises into price BUCKETS sized to the
+  zoom instead of one row per price level. Zoomed out, many ticks share a
+  texel and a bucket is at most one pixel tall, so frame cost tracks the
+  pane rather than the depth of the book. The field is bounded by a
+  total-cell ceiling instead of by the level count, so memory no longer
+  grows with how deep the book goes.
+- Buckets fold by MAX, not by sum. A wall keeps its magnitude at every
+  zoom level; summing merged a wall into the quiet levels beside it and
+  the picture went flat at zoom-out.
+- Vertical smoothing is a Gaussian-weighted MAX dilate with a radius of
+  ceil(3 sigma), capped at 64 rows. Sigma is derived from how many price
+  levels a pixel row has to represent — i.e. from the zoom — rather than
+  from texel height, which is always at most a pixel now and so says
+  nothing about how much detail is still resolvable.
+- The colour-window cut-off is picked from a log-binned histogram of the
+  frame instead of a fixed bound.
+
+### Added
+
+- Candles on the tick heatmap — K-line or a per-candle volume / delta
+  profile drawn as a footprint column, built from the recorded tape:
+  `set_kl_enabled`, `set_kl_tf_ms`, `set_kl_style`, `set_kl_body_px`,
+  `set_kl_col_px`, `set_kl_show_values`, `set_kl_text_size`, and the
+  `set_kl_*_color` setters.
+- Tick history encode + replay: `createTickHistoryEncoder()`,
+  `TH_KEYFRAME_MS`.
+- Live L2 + tape ingest stream: `openIngestStream()`, `ingestSupported()`,
+  `setIngestRowBudget()`, `setIngestKeepBookHidden()`.
+- A BBO track on the tick heatmap.
+
+### Notes
+
+- `index.d.ts` does not declare the new entry points yet — they are
+  callable but untyped.
+- RSI and Pullback Signals still render a state you supply; see 2.0.0.
+
+---
+
+## 2.0.0 — Performance & architecture
+
+### Performance
+
+- Indicator pipeline reworked around a columnar state model: series are
+  installed as parallel typed arrays instead of being rebuilt per bar, and
+  the live bar updates one slot per series rather than re-deriving the
+  window. Lower per-bar work on fast feeds and on multi-chart layouts.
+- Bar alignment is a single linear pass with no per-bar allocation.
+
+### BREAKING — RSI and Pullback Signals now need a supplied state
+
+`enableRsi()` and the Pullback Signals overlay no longer compute from
+candles in this package. They RENDER a state you supply:
+
+```js
+chart.setRsiStateJson(json)            // from your own backend
+chart.setMrdPullbackStateJson(json)
+chart.isRsiStateDriven()               // → true once installed
+chart.hasPremiumCompute()              // → false in this build
+```
+
+Enabling either without a state logs a one-off console warning and draws
+an empty pane — it does not throw. Every other indicator (CVD, VRVP, TPO,
+Open Interest, EMA Structure, Smart Ranges, VPIN, Funding Rate, the
+footprint modes, the orderbook/liquidation heatmaps and the DOM ladder) is
+unchanged and still computes locally.
+
+If you need RSI / Pullback computed in-process, stay on `1.6.x` or contact
+us about a licensed build.
+
+### Added
+
+- `setRsiStateJson` / `setMrdPullbackStateJson` — install a computed frame
+  (columnar series + signal objects, aligned onto your bars by timestamp).
+- `applyRsiTickJson` / `applyMrdPullbackTickJson` — update the forming
+  bar's series without re-sending a frame.
+- `clearRsiState` / `clearMrdPullbackState`, `isRsiStateDriven` /
+  `isMrdPullbackStateDriven`, `hasPremiumCompute`.
+
+---
+
+## 1.6.1 — Maintenance
+
+### Updates
+
+- License verification now supports keyed signing (`kid`), so signing keys
+  can be rotated without a lockstep engine release. Keys issued previously
+  carry no `kid` and continue to verify exactly as before — no action needed.
+
+---
+
+## 1.6.2 — Performance update
+
+### Updates
+
+- Engine startup and internal refinements for a snappier load.
+
+---
+
+## 1.6.0 — Performance update
+
+### Updates
+
+- Leaner indicator core: calculation and drawing paths were separated, so
+  recalculation on symbol and timeframe switches does less work per pass.
+
+---
+
+## 1.5.5 — Update
+
+### Updates
+
+- Maintenance release: updated repository and homepage links to the
+  `tapedelta` GitHub organization. No API or engine changes.
+
+---
+
+## 1.5.4 — Update
+
+### Updates
+
+- Orderbook-heatmap signal rendering improvements and minor engine
+  refinements for steadier real-time updates.
+
+---
+
+## 1.5.3 — Performance update
+
+### Updates
+
+- Further interaction and rendering refinements for a snappier feel across
+  desktop and touch devices, with smoother handling of layered overlays and
+  sub-panel sizing.
+
+---
+
+## 1.5.2 — Performance update
+
+### Updates
+
+- Lower-latency cursor and crosshair tracking with smoother panning and
+  interaction, especially on busy charts with many overlays. General
+  rendering pipeline tuning for a more responsive feel.
+
+---
+
+## 1.4.6 — Docs
+
+### Updates
+
+- Corrected the documentation links in the README to point at the
+  Charting Library docs section.
+
+---
+
+## 1.4.5 — Performance update
+
+### Updates
+
+- GPU-accelerated heatmap rendering (WebGL2): the orderbook heatmap now
+  draws on the GPU, so panning and history loading stay smooth with far
+  lower CPU and battery usage on dense, high-resolution heatmaps —
+  noticeably cooler and snappier on mobile devices.
+
+---
+
+## 1.4.4 — Docs
+
+### Updates
+
+- README now links to the live in-browser demos at
+  [tapedelta.com/examples](https://tapedelta.com/examples).
+
+---
+
+## 1.4.3 — Performance update
+
+### Updates
+
+- Smoother indicator loading: chart interaction (pan / zoom) now stays
+  responsive while indicator datasets are ingested, with heavy data
+  updates scheduled to keep the main thread free for input.
+
+---
+
+## 1.4.2 — Performance update
+
+### Updates
+
+- Further heatmap rendering optimizations: smoother chart interaction
+  (pan / zoom) during extended sessions and lower steady-state memory
+  use under continuous streaming.
+
+---
+
+## 1.4.1 — Stability & performance update
+
+### Updates
+
+- Rendering-engine refinements for long-running sessions: more reliable
+  chart viewport interaction and tighter memory bounds on the heatmap
+  pipeline.
+
+---
+
+## 1.4.0 — Perpetual free tier + options GEX views
+
+### Free tier
+
+- The library now runs **without a license key** on a perpetual free
+  tier: candlestick + volume rendering and five basic drawing tools
+  (trendline, horizontal/vertical line, ray, rectangle), single domain,
+  no expiry. A small brand mark links back to the docs.
+- Paid indicators, the depth/DOM/tick microstructure engines, and the
+  advanced drawing set remain license-gated (see 1.3.0). Gating is
+  enforced inside the WASM engine, not in JS.
+
+### New
+
+- `createOptionsSurfaceView` — options GEX surface (3D-style) view.
+- `createOptionsGexHeatmapView` — options GEX strike/expiry heatmap.
+
+### Fixes
+
+- A briefly-unavailable license token degrades to the free tier instead
+  of black-screening the chart.
+
+---
+
+## 1.3.0 — License gating for the standalone microstructure engines
+
+The standalone `createOrderbookBridge` (orderbook depth panel),
+`createDomLadderBridge` (DOM ladder), and `createTickBridge` (tick
+heatmap) factories now enforce the license. They were previously
+ungated — any plan could render them. Each is now **Enterprise-tier**.
+
+### Behaviour
+
+- Pass your license via `licenseKey` (or `key`) to these factories.
+- Without a covering license the panel hard-blocks: it paints a single
+  "Enterprise license required" notice and never feeds the render loop
+  (zero RAF cost).
+- The 30-day trial still unlocks them for evaluation.
+
+### Notes
+
+- The main `createChartBridge` and all candle/indicator features are
+  unchanged.
+- No action needed for existing Enterprise integrations — already covered.
+
+---
+
+## 1.2.0 — Plan tiers re-aligned to the engine (data feed is yours)
+
+The library sells the **rendering engine**, not market data — you wire
+your own OHLCV / orderbook / trade feed and the engine draws it. Plan
+tiers now reflect that.
+
+### Feature ladder
+
+- **Standard** — Candlestick, Volume, RSI, RSI Pullback, EMA Structure,
+  Gaussian VWAP Cloud, basic drawing tools. 1 domain.
+- **Professional** — everything in Standard plus the full microstructure
+  suite (Orderbook Heatmap, Footprint, CVD, Open Interest, Funding Rate,
+  Large Trades, VPIN, Stops & Icebergs, Liquidation Heatmap, VRVP, TPO,
+  Smart Ranges) and all drawing tools. 3 domains, web + mobile.
+- **Enterprise** — everything in Professional plus the Custom Indicators
+  (DeltaDSL) plugin engine, white-label, unlimited domains/seats.
+
+### Notes
+
+- Existing Professional licenses keep the full microstructure suite —
+  no change for current customers.
+- Forex Signals is a hosted signal product and is not part of the
+  library SKU.
+
+---
+
+## 1.1.1 — Security hardening (Rust-side license enforcement)
+
+This release closes the last "patch the JS bundle to bypass licensing"
+gap that existed since `1.0.0`. The public API is unchanged — existing
+Ed25519 tokens continue to work, you do not need to do anything when
+upgrading.
+
+### What changed
+
+- **License verification now runs inside the wasm engine.** Up to
+  `1.1.0`, the Ed25519 signature check happened in JavaScript
+  (`license.js`). An attacker who took the bundled JS and replaced
+  `validateLicense()` with `return { valid: true }` could ship the
+  engine with no badge and no license server. Now the wasm engine
+  itself parses the JWS-compact token, verifies the Ed25519 signature,
+  and applies the expiry / domain-whitelist policy. The JS bridge
+  passes the raw token string to wasm via `set_license_token(token,
+  Date.now(), location.hostname)`; the verdict comes from inside the
+  binary.
+- **Watermark badge is drawn from the wasm render loop.** The previous
+  build called a `drawWatermark()` function in JavaScript after each
+  frame. That function was also a one-line patch in the minified
+  bundle. The badge now emits as the LAST `FillRect + StrokeRect +
+  Text` commands of every render frame, straight from wasm — there
+  is no JavaScript surface to disable. Suppressing the badge now
+  requires modifying the `.wasm` binary itself (wasm2wat → edit →
+  wat2wasm) and breaks on every release.
+- **Engine default state is "watermarked".** A consumer who forgets
+  to call `setLicenseKey(token)` no longer ships a clean chart —
+  the badge shows `"Activate license →"` until a valid token lands.
+  Fails loud instead of silent.
+
+### Internals
+
+- Added `ed25519-compact` (pure Rust, no_std, ~25 KB wasm) to the
+  Rust core. No new JavaScript dependencies.
+- New Rust module `license.rs` holds the verifier and policy logic.
+  5 unit tests cover the parser, base64url decoder, and domain
+  matcher.
+- Removed dead JS code: ~380 lines of canvas watermark renderer,
+  logo SVG, and overlay-positioning helpers.
+
+### What did NOT change
+
+- The Ed25519 public key is the same as `1.0.0` / `1.1.0`. Tokens
+  issued for any of those versions validate identically on `1.1.1`.
+- The bridge surface (`createChartBridge`, `setLicenseKey`,
+  `getDataMethods`, …) is identical.
+- The visible badge text formats (`"Trial: Nd left →"`,
+  `"License expired →"`, etc.) match the previous build so existing
+  documentation and screenshots stay accurate.
+
+### Upgrade
+
+```bash
+npm install kline-orderbook-chart@1.1.1
+```
+
+No code changes required.
+
+---
+
+## 1.0.0 — Security release (breaking change)
+
+> **All `0.x` versions are deprecated and contain a critical license-validation flaw. Please upgrade.**
+
+### Why this release exists
+
+Versions `0.x` shipped a license layer based on **HMAC**, a symmetric-key
+algorithm. The signing secret had to be embedded in the published bundle so
+that the browser could verify keys offline — meaning anyone who installed the
+package could extract the secret and self-issue an unrestricted license.
+This was a fundamental design flaw, not a bug in any single line of code.
+
+`1.0.0` replaces the entire license layer with **Ed25519** (asymmetric):
+
+- Private key lives only on our license server.
+- Public key is embedded in the bundle (and is, by design, public).
+- An attacker reading the bundle can verify tokens but cannot forge them.
+
+If you have a valid `0.x` license key, **it will not validate against
+`1.0.0`** — please contact us to receive a replacement Ed25519 token.
+
+### Breaking changes
+
+- **Removed export `generateLicenseKey`.**
+ Tokens are now issued by our backend; client-side issuance is impossible by
+ design. Any code that called `generateLicenseKey(...)` must be removed.
+
+- **`createChartBridge(canvas, opts)` is fully asynchronous.**
+ It already returned a `Promise`, but the internal `validateLicense` step
+ is now `async` (uses WebCrypto). No change is needed in code that already
+ used `await createChartBridge(...)`.
+
+- **`chart.setLicenseKey(token)` is now async.**
+ It returns a `Promise<{ valid, plan, … }>`. Callers must `await` it.
+
+- **License key format changed.** Old keys looked like
+ `eyJwIjoiZW50ZXJwcmlzZSIs…` (one base64 segment).
+ New keys are JWS-compact: `<headerB64>.<payloadB64>.<signatureB64>` —
+ three segments separated by dots. Any code that pattern-matches the old
+ format (e.g. for storage) needs updating.
+
+- **WebCrypto requirement.** Verification uses
+ `crypto.subtle.verify('Ed25519', …)`. Supported on Chrome 114+, Firefox 130+,
+ Safari 17+, Edge 114+, and all modern Node 19+. Older targets are not
+ supported by `1.0.0`.
+
+### Non-breaking changes
+
+- Trial mode (`licenseKey: 'trial'` or omitted) still works — 14 days,
+ watermarked, multi-store integrity-sealed; same UX as before.
+- All chart APIs (`setKlines`, `enableVolume`, `start`, drawings, footprint,
+ heatmap, custom indicators) are byte-identical to `0.2.20`.
+- WASM binary is unchanged from `0.2.20`.
+
+### Action for existing customers
+
+1. `npm uninstall kline-orderbook-chart`
+2. `npm install kline-orderbook-chart@1.0.0`
+3. Email <support@tapedelta.com> with your previous license key for
+ a free replacement Ed25519 token (same plan, same expiry).
+4. Update any `generateLicenseKey` calls — there should be none in
+ production code; they were only ever used during evaluation.
+5. If you call `chart.setLicenseKey(...)`, add `await`.
+
+### Security advisory
+
+We strongly recommend treating any system that consumed `kline-orderbook-chart@0.x`
+as having effectively no license enforcement: an attacker with that bundle
+could have minted a valid-looking `enterprise` token offline. The new release
+closes this loophole.
+
+---
+
+## 0.2.x
+
+Frozen. No further releases. See `1.0.0` security advisory above for the
+reason. Existing source-available demos in this repo continue to work in
+trial mode.

@@ -128,4 +128,10 @@ parameter hot-reloading, and performance tips lives in
 
 ## License
 
-This demo is provided as a reference implementation for `kline-orderbook-chart` integration. It ships with a perpetual enterprise license token bound to a single domain (`demo.tapedelta.com`) plus the implicit localhost / 127.0.0.1 bypass — so cloning and running `npm run dev` locally Just Works. If you deploy the demo to any other domain (your own host, GitHub Pages, Vercel, Netlify, etc.) the library transparently falls back to a 30-day watermarked trial. Get a production license at [tapedelta.com](https://app.tapedelta.com/charting-library/pricing).
+The demo reads its license key from `VITE_LICENSE_KEY` in `demo/.env`:
+
+```bash
+echo "VITE_LICENSE_KEY=<your key>" > demo/.env
+```
+
+Without a key it runs the free tier: candles, volume and basic drawing tools, with the Tape Delta brand mark. For every feature, get a 30-day trial key at [tapedelta.com/chart-library/checkout?plan=trial](https://tapedelta.com/chart-library/checkout?plan=trial). Plans: [tapedelta.com/chart-library/pricing](https://tapedelta.com/chart-library/pricing).
