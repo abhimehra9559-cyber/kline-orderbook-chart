@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tapedelta/kline-orderbook-chart/main/assets/media/tick-stream.png" alt="Tick Stream heatmap of BTCUSDT futures with trade bubbles, volume and CVD, rendered by kline-orderbook-chart" width="100%" />
+  <img src="https://raw.githubusercontent.com/tapedelta/kline-orderbook-chart/main/assets/media/terminal.jpg" alt="Footprint chart, volume profile and tick heatmap in the Tape Delta terminal, built on kline-orderbook-chart" width="100%" />
 </p>
 
 <h1 align="center">kline-orderbook-chart</h1>
@@ -102,21 +102,9 @@ Keys are verified on the device; no network request is made. `createChartBridge`
 
 The library renders data you supply; it does not include market data, application UI (toolbars, settings dialogs, symbol search) or alert delivery. MACD, Stochastic and Bollinger Bands are not built in; they can be written with the custom indicator API.
 
-## Screenshots
+## Screenshot
 
-Rendered by the library from live public Binance futures data:
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/tapedelta/kline-orderbook-chart/main/assets/media/liquidation-heatmap.png" alt="Liquidation heatmap behind 15-minute candles with the nearest-levels table and an open interest pane" width="100%" />
-</p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/tapedelta/kline-orderbook-chart/main/assets/media/footprint.png" alt="One-minute footprint chart with bid and ask volume per price, stacked imbalances and a volume profile" width="100%" />
-</p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/tapedelta/kline-orderbook-chart/main/assets/media/orderbook-dom.png" alt="Orderbook depth profile next to a DOM ladder with traded volume and delta per price" width="100%" />
-</p>
-
-Tick Stream, Orderbook and DOM Ladder are Enterprise engines; the liquidation heatmap and footprint are in Professional and Enterprise.
+The image at the top is the Tape Delta terminal, which is built on this library. Its toolbars, menus and some overlays (iceberg tracking, the gauges) are terminal features and are not part of the library.
 
 ## Orderbook heatmap
 

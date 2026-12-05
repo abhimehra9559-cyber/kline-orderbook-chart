@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.2.3 — README image
+
+- README image replaced with a screenshot of the Tape Delta terminal. No code changes.
+
+---
+
 ## 2.2.2 — Orderbook and DOM Ladder input fixes
 
 ### Fixed
