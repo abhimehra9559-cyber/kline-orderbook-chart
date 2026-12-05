@@ -91,12 +91,14 @@ Keys are verified on the device; no network request is made. `createChartBridge`
 | Area | Included |
 |---|---|
 | Chart types | Candles, hollow candles, bars, footprint, Renko, TPO profile chart |
-| Order flow | Orderbook depth heatmap, footprint with stacked imbalances, liquidation heatmap, large trades, aggregated liquidations |
+| Price scale | Linear, logarithmic, percent; localized month names and number format |
+| Order flow | Orderbook depth heatmap, footprint with stacked imbalances and a statistics table, liquidation heatmap, large trades, aggregated liquidations |
 | Oscillators | RSI |
-| Volume and profile | Volume, VRVP, TPO / Market Profile, CVD, VPIN |
+| Volume and profile | Volume, Volume Heatmap, VRVP, TPO / Market Profile, CVD, VPIN |
 | Structure | EMA Structure, Gaussian VWAP Cloud, Smart Ranges |
 | Derivatives | Open Interest, Funding Rate |
 | Drawing | Basic tools on every plan; Fibonacci, positions, anchored VWAP, fixed-range profile, auto Elliott and chart patterns on Professional and above |
+| Multi-chart | Crosshair sync, visible range get / set / events, compare series, pane order and heights |
 | Custom indicators | JavaScript plugin API (Professional, Enterprise) |
 | Side panels | Orderbook · Depth Profile, DOM Ladder, Tick Stream, Time & Sales tape (Enterprise) |
 

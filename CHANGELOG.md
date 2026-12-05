@@ -5,6 +5,39 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.3.0 — Price scales, locale, Volume Heatmap, multi-chart API
+
+### Added
+
+- Logarithmic and percent price scales: `setPriceScale('linear' | 'log' | 'percent')`,
+  `getPriceScale()`. Candles, the orderbook heatmap, footprint cells and drawings follow the scale.
+- Label locale: `setLocale({ months, weekdays, decimalSeparator, groupSeparator })` for the time
+  axis, the crosshair labels, the price axis and the last-price tag.
+- Visible range: `getVisibleRange()`, `setVisibleRange(from, to)`, `onVisibleRangeChange(cb)`.
+- Volume Heatmap indicator (Professional): `enableVolumeHeatmap()`, `setVolumeHeatmapData()` and
+  its settings.
+- Footprint statistics table: `footprintSetClusterEnabled`, `footprintSetClusterRows`,
+  `footprintSetClusterHeight` / `footprintGetClusterHeight`, `footprintSetStatsNegColor`.
+- `fontUrl` option for the panel engines in worker mode, to load IBM Plex Mono from your own host
+  (or `''` for no font). With it the library makes no request outside your domain.
+
+### Now documented
+
+These existed and are now part of the declared API: crosshair sync (`setCrosshairSyncHandler`,
+`setCrosshairAtWorldX`, `hideCrosshairExternal`, `addCrosshairListener`), panes (`getPaneOrder`,
+`setPaneOrder`, `togglePaneMaximized`, `maximizedPane`, `getPaneHeights`, `applyPaneHeights`,
+`paneRects`, `onPaneLayoutChange`), compare series (`setCompareSeries` and related), the
+liquidation heatmap's core methods, `setHeatmapWalls` and `setHeatmapPrefetchRange`.
+
+### Changed
+
+- The package exports only the declared API. Undeclared app modules (market-by-order engine, live
+  ingest stream, tick history codec, script runtime) are no longer shipped; nothing declared is
+  removed.
+- Footprint statistics cells stop at the price axis instead of running under the row labels.
+
+---
+
 ## 2.2.3 — README image
 
 - README image replaced with a screenshot of the Tape Delta terminal. No code changes.

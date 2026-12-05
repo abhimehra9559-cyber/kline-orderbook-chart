@@ -95,9 +95,10 @@ its JavaScript files, engine binaries, type declarations and documentation
 8. DATA
 
    The Software verifies License Keys on the device and does not send usage or
-   personal data to Licensor. In worker rendering mode, the Orderbook and DOM
-   Ladder engines load a font stylesheet from fonts.googleapis.com; the
-   main-thread rendering mode does not.
+   personal data to Licensor. In worker rendering mode the panel engines load
+   a font stylesheet from fonts.googleapis.com unless the `fontUrl` option
+   points to a stylesheet on Licensee's own host or is empty; the main-thread
+   rendering mode loads nothing. The Software makes no other network request.
 
 9. INTELLECTUAL PROPERTY
 
