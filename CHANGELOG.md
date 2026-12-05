@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.2.1 — README screenshots
+
+- README screenshots replaced with current tick heatmap captures. No code changes.
+
+---
+
 ## 2.2.0 — Complete types, license handling, setup fixes
 
 ### Added

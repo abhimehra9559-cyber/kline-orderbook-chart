@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tapedelta/kline-orderbook-chart/main/assets/media/kline-orderbook-chart.png" alt="Candlestick chart with orderbook depth heatmap, footprint and indicators rendered by kline-orderbook-chart" width="100%" />
+  <img src="https://raw.githubusercontent.com/tapedelta/kline-orderbook-chart/main/assets/media/tick-heatmap.jpg" alt="Tick heatmap with DOM columns beside a candlestick chart with volume profiles, in the Tape Delta terminal built on kline-orderbook-chart" width="100%" />
 </p>
 
 <h1 align="center">kline-orderbook-chart</h1>
@@ -101,6 +101,19 @@ Keys are verified on the device; no network request is made. `createChartBridge`
 | Side panels | Orderbook · Depth Profile, DOM Ladder, Tick Stream, Time & Sales tape (Enterprise) |
 
 The library renders data you supply; it does not include market data, application UI (toolbars, settings dialogs, symbol search) or alert delivery. MACD, Stochastic and Bollinger Bands are not built in; they can be written with the custom indicator API.
+
+## Screenshots
+
+Tick heatmap (Tick Stream engine, Enterprise) with trades and resting liquidity, in the Tape Delta terminal:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tapedelta/kline-orderbook-chart/main/assets/media/tick-heatmap-iceberg-bid.jpg" alt="Tick heatmap of gold futures with a tooltip over a bid level, next to a footprint chart" width="100%" />
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tapedelta/kline-orderbook-chart/main/assets/media/tick-heatmap-iceberg-ask.jpg" alt="Tick heatmap of gold futures with trades, depth columns and a speed-of-tape pane" width="100%" />
+</p>
+
+The screenshots come from the Tape Delta terminal, which is built on this library. Its toolbars and menus, and some overlays shown (iceberg tracking, options levels), are terminal features and are not part of the library.
 
 ## Orderbook heatmap
 
