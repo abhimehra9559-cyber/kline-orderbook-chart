@@ -5,6 +5,22 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.2.2 — Orderbook and DOM Ladder input fixes
+
+### Fixed
+
+- DOM Ladder `pushBook` drew an empty ladder for flat `[price, qty, …]` books in worker mode (the
+  default), and for flat `number[]` books on the main thread. Flat arrays, `Float64Array` and
+  `[price, qty]` pairs now all work in both modes.
+- Orderbook `setSignalWalls` and `setSignalGaps` ignored the `[[price, qty], …]` pairs declared in
+  `index.d.ts`. Pairs and flat arrays are both accepted.
+
+### Changed
+
+- README screenshots are now rendered by the library from live market data.
+
+---
+
 ## 2.2.1 — README screenshots
 
 - README screenshots replaced with current tick heatmap captures. No code changes.
