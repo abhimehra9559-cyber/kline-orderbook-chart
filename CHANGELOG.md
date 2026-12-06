@@ -5,6 +5,14 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.3.1 — README: desktop and mobile apps
+
+- README states how the package runs in apps: Electron or Tauri on the desktop, a web view
+  (Capacitor, Cordova, React Native WebView) on mobile. There is no native iOS, Android or desktop
+  SDK; the earlier "Native desktop" section is removed. No code changes.
+
+---
+
 ## 2.3.0 — Price scales, locale, Volume Heatmap, multi-chart API
 
 ### Added

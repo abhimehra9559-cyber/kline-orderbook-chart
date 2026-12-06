@@ -192,9 +192,9 @@ Measured with the built-in benchmark suite on an Apple M-series Mac in Chrome, 1
 
 Chrome and Edge 90+, Firefox 90+, Safari 15.4+, iOS Safari 15+, Android Chrome 90+.
 
-## Native desktop
+## Desktop and mobile apps
 
-The same engine is available as a precompiled Rust library for native desktop apps (GPUI, wgpu, skia), under the same commercial license. See [Native & Desktop](https://tapedelta.com/docs/charting-library/native-gpui).
+The package runs in desktop apps built with Electron or Tauri (Professional and Enterprise) and in mobile apps through a web view: Capacitor, Cordova or React Native WebView (Enterprise). Each platform has its own key. There is no native iOS, Android or desktop SDK.
 
 ## Versioning and support
 
