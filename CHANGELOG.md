@@ -5,6 +5,44 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.4.0 — Options GEX engines, DOM click trading
+
+### Added
+
+- Three options engines (Enterprise), each on its own canvas: `createOptionsGexHeatmapView`
+  (strike × time), `createGammaCurveView` (net gamma re-priced across spot) and
+  `createOptionsSurfaceView` (strike × expiry: IV, skew, delta, OI, GEX, vanna, charm, premium).
+- Options GEX on the chart (Enterprise): levels and a per-strike profile (`enableOptionsGex`,
+  `setOptionsGexProfile`, `setOptionsGexAggregates`, `setOptionsGexLevels` and related) and a GEX
+  heatmap behind the candles (`enableOptionsGexHeatmap`, `pushOptionsGexHeatmapColumn`).
+- DOM Ladder click trading: `setTradeArmed`, `onTrade` (`place`, `move`, `cancel` intents),
+  `setWorkingOrders`, `setTradePosition`, `setTradeTick`. The ladder reports intents; your code
+  sends the orders.
+- DOM Ladder columns and pointer: `setColumns`, `setColumnPreset`, `getColumns`,
+  `setVolProfileMode`, `setShowFlash`, `setTape`, `scrollBy`, `resetBook`, `priceAt`, `onHover`,
+  `onClick`.
+- Orderbook · Depth Profile: `onHoverPrice`, `onClickPrice`, `onRangeUpdate` / `clearRange` (price
+  range readout with resting size inside it), a delta column (`setDeltaFlat`, `setShowDelta`),
+  `setShowHeatmap`, `setBarIntensity`, `setTextSize`, `setThemePalette` and `captureFrame`.
+- LICENSE: payment terms (one-time payment per period, no automatic renewal, reminders, renewal
+  price).
+- Custom indicators: drawing in the indicator's own pane (`auxPaneSeriesLine`, `auxPaneBand`,
+  `auxPaneHline`, `auxPaneBox`, `auxPaneLine`, `auxPaneLabel`, `auxPaneLabelXY`, `setAuxPaneYRange`,
+  `setAuxPaneName`, with `this.paneId` in `render`), `seriesDashedLine`, `seriesCandles`, `markerUp`,
+  `markerDown`, `shape`, `polylineWorld`, `visibleBars`, typed `box` / `label` options, the
+  `calcOnEveryTick` option and `setIndicatorCalcOnEveryTick`.
+
+### Fixed
+
+- Custom indicator colors in the short `#rgb` / `#rgba` form were read wrongly (`#888` drew red).
+- Types: a custom indicator's `compute` receives plain number arrays, not `Float64Array`s.
+
+### Changed
+
+- The options GEX overlay needs an Enterprise key. It was reachable but undocumented before.
+
+---
+
 ## 2.3.1 — README: desktop and mobile apps
 
 - README states how the package runs in apps: Electron or Tauri on the desktop, a web view

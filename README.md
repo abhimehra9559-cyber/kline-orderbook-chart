@@ -100,7 +100,8 @@ Keys are verified on the device; no network request is made. `createChartBridge`
 | Drawing | Basic tools on every plan; Fibonacci, positions, anchored VWAP, fixed-range profile, auto Elliott and chart patterns on Professional and above |
 | Multi-chart | Crosshair sync, visible range get / set / events, compare series, pane order and heights |
 | Custom indicators | JavaScript plugin API (Professional, Enterprise) |
-| Side panels | Orderbook · Depth Profile, DOM Ladder, Tick Stream, Time & Sales tape (Enterprise) |
+| Side panels | Orderbook · Depth Profile, DOM Ladder with click trading, Tick Stream, Time & Sales tape (Enterprise) |
+| Options (Enterprise) | GEX levels and profile on the chart, GEX heatmap behind the candles; GEX heatmap, gamma curve and IV surface engines |
 
 The library renders data you supply; it does not include market data, application UI (toolbars, settings dialogs, symbol search) or alert delivery. MACD, Stochastic and Bollinger Bands are not built in; they can be written with the custom indicator API.
 
