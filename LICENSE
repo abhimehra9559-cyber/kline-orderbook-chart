@@ -69,9 +69,11 @@ its JavaScript files, engine binaries, type declarations and documentation
 
 6. TERM AND EXPIRY
 
-   A License Key is valid until the expiry date it contains. For 7 days after
-   the expiry of a paid License Key the Software keeps the plan's features and
-   displays a renewal notice. After that period, and immediately for a Trial
+   A License Key is valid until the expiry date it contains. During the grace
+   period after the expiry of a paid License Key (7 days for a monthly key,
+   30 days for an annual key, as stated in the key) the Software keeps the
+   plan's features and displays a renewal notice. After that period, and
+   immediately for a Trial
    License Key, the Software runs as the free tier of section 4 with a license
    notice until a valid License Key is supplied. Licensee's data and settings
    are not affected. Renewal is made by issuing a new License Key, which
@@ -81,8 +83,8 @@ its JavaScript files, engine binaries, type declarations and documentation
    month or one year. It does not renew automatically, and no further payment
    is taken without a new purchase. Licensor emails a reminder 14 days and 3
    days before the expiry date. A License Key for the same plan and billing
-   period bought before, or within 7 days after, the expiry of the previous
-   one costs the price paid for the previous one, never more than the list
+   period bought before, or within the grace period after, the expiry of the
+   previous one costs the price paid for the previous one, never more than the list
    price. A License Key bought while the previous one for the same plan is
    still valid starts at the previous expiry date. Fees are
    non-refundable, except for a duplicate charge, a billing error by Licensor,

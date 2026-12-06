@@ -5,6 +5,16 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.4.1 — Grace period per key
+
+- A paid key can carry its own grace period. Annual keys get 30 days after expiry; monthly keys keep
+  7 days. Keys issued before this release keep 7 days; ask support for a reissued annual key.
+- LICENSE §6 states the grace periods and applies the renewal price within the grace period.
+- Docs: the panel worker needs `chart_engine.js` and `chart_engine_bg.wasm` next to `panelWorker.js`
+  (copying the worker alone made it fall back to the main thread).
+
+---
+
 ## 2.4.0 — Options GEX engines, DOM click trading
 
 ### Added
