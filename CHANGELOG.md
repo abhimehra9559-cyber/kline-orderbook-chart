@@ -5,6 +5,20 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.5.1 — 2026-12-07
+
+### Added
+
+- `emoji` drawing tool: any Unicode character, emoji included, centred on a time and price, with
+  `text`, `size` and `lineColor` props. Listed by `listDrawingTools()` in the annotation group.
+- `createImageDrawing(source, { time, price, time2?, price2?, width?, height? })`: an image from a
+  URL, a `Blob` or an image element, anchored to time and price. `getImageDrawingSource(id)` returns
+  its URL.
+- `saveChartState()` stores the URL of each image drawing under `images`; `loadChartState()` loads
+  the images again before restoring the drawings.
+
+---
+
 ## 2.5.0 — 2026-12-07
 
 ### Added
