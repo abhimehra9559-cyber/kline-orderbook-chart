@@ -5,6 +5,112 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.5.0 — 2026-12-07
+
+### Added
+
+- Chart types Line, Area, Baseline and Heikin Ashi. `setChartType` takes a name as well as a
+  number (`'line'`, `'area'`, `'baseline'`, `'heikinAshi'`, `'candles'`, `'hollow'`, `'bars'`,
+  `'footprint'`, `'renko'`, `'tpo'`); `getChartTypeName()` reads it back. `setCandleStyle` accepts
+  the same kinds.
+- Heikin Ashi changes only the bars: the price-axis tag, crosshair label, tooltip, data window,
+  `getLastClose()` and indicators keep the real prices.
+- `setSeriesStyle` / `getSeriesStyle`: line color and width, area fill colors, baseline price and
+  up / down colors, Heikin Ashi body / border / wick colors. CSS colors; `null` returns to the
+  theme default.
+- `onYAutoScaleChange(cb)`: called when price auto-scale turns off (axis drag) or on.
+- Double-click or double-tap on the price axis turns auto-scale back on.
+- `setLastPriceMode('off' | 'label' | 'line' | 'both')` / `getLastPriceMode()`,
+  `setLastPriceStyle({ lineStyle, lineWidth, color })` / `getLastPriceStyle()`.
+- `setBarCloseCountdown({ enabled: true })` counts down by itself from the bar time and interval
+  when you do not pass `text`.
+- Chart types Columns, High-low, Step line and Line with markers.
+- Chart types built from the time bars: Renko bars (`'renkoBars'`), Range, Line break, Kagi and Point & figure.
+  `setChartTypeSettings` / `getChartTypeSettings` set the box, range, lines and reversal sizes in
+  price or ticks (automatic from the ATR by default), Renko wicks and the close or high / low source.
+  Live updates extend the last brick; the time axis and tooltip show each brick's source time;
+  indicators compute on the bricks. `getSourceBarCount()` returns the time bars loaded.
+- Baseline base line (`baselineLineVisible`, `baselineLineStyle`, `baselineLineWidth`,
+  `baselineLineColor`) with a tag on the price axis the user can drag; `onBaselinePriceChange(cb)`,
+  `getBaselinePrice()`.
+- Price auto-scale fits what the chart type draws (Heikin Ashi bars, closes for line types) and
+  rescales when the type changes.
+
+- Drawing tools: 88 tools in one catalogue. New: ray, extended line, info line, trend angle,
+  horizontal ray, cross line, regression trend, flat top/bottom, disjoint channel, pitchfork
+  (standard, Schiff, modified Schiff, inside), pitchfan, fib channel, fib time zone, trend-based fib
+  time, fib wedge, Gann box, Gann square (fixed and free), Gann fan, fib speed fan, fib speed arcs,
+  fib circles, fib spiral, highlighter, rectangle, ellipse, curve, double curve, polyline, triangle,
+  rotated rectangle, arc, note, anchored note, signpost, callout, comment, price note, arrow marks
+  left/right, flag, icon (40 symbols), Elliott triangle, cyclic lines, time cycles, sine line,
+  forecast, date and price range, bars pattern, ghost feed, sector.
+- Drawing API for every tool, new and existing: `listDrawingTools()`, `getDrawingPropsSchema(type)`,
+  `createDrawing(type, points, props?)`, `getDrawing(id)`, `listDrawings()`, `setDrawingProps(id,
+  patch)`, `setDrawingPoints` / `getDrawingPoints`, `removeAllDrawings`, `cloneDrawing`, z-order,
+  `lockAllDrawings`, `hideAllDrawings`, `selectDrawing` / `deselectDrawing`,
+  `setStayInDrawingMode`, `setDrawingMagnet('off' | 'weak' | 'strong')`,
+  `setDefaultDrawingProps(type, props)` / `getDefaultDrawingProps(type)`, and
+  `addDrawingListener(event, cb)` for create / remove / move / points / props / lock / hide / order /
+  select / deselect / click / dblclick / contextmenu (undo and redo included).
+- Drawing tool icons: `getDrawingToolIcon(id, { size })`, `listDrawingToolIcons()` (147 SVG icons).
+- Shift constrains placement and handle drags per tool (square, circle, 45°).
+- Touch placement on web: arming shows the aim cursor, a drag moves it, a tap places the point.
+  A tap selects a drawing; only a selected drawing's body or handles move.
+- `addChartListener('click' | 'dblclick' | 'contextmenu' | 'crosshair', cb)` with time, price,
+  pane, bar and the drawing under the pointer.
+- Object tree: `getObjectTree()`, `setObjectVisible`, `setObjectLocked`, `removeObject`,
+  `selectObject`, `moveObjectZ`, `addObjectTreeListener`.
+- Snapshots: `takeSnapshot(options)` (header, watermark, background, legend, drawings,
+  indicators, trading lines, crosshair), `snapshotToBlob`, `downloadSnapshot`, `copySnapshot`,
+  `openSnapshot`, `uploadSnapshot`, on the chart and on Orderbook, DOM Ladder and Tick Stream;
+  `composeSnapshots`. Trading lines are left out unless `tradingLines: true`.
+- Datafeed: `createDatafeedController(chart, datafeed, options)` with `resolveSymbol` /
+  `getBars` / `subscribeBars`, history loaded on scroll-left, symbol info (precision, time zone,
+  session), realtime updates and resync after a hidden tab.
+- Save and load: `saveChartState()` / `loadChartState(state)`, `onChartStateChange(cb)`, indicator,
+  drawing and chart templates, `createLocalStorageStore(prefix)`.
+- Trading lines on the main chart: `createOrderLine`, `createPositionLine`, `createExecution`,
+  `setOrderLines`, with drag to modify, cancel, close / reverse / TP-SL and live P&L.
+- Classic indicators (27): SMA, EMA, WMA, HMA, VWMA, MA Ribbon, MA Cross, Bollinger Bands, %B,
+  Bandwidth, Keltner, Donchian, Ichimoku, Parabolic SAR, Supertrend, VWAP (session to anchored, with
+  bands), MACD, Stochastic, Stoch RSI, CCI, Williams %R, MFI, Momentum, ROC, ATR, ADX/DMI, OBV.
+  `addBuiltinIndicator(type, params)`, `setBuiltinIndicatorParams`, `getBuiltinIndicatorValues`,
+  `listBuiltinIndicatorTypes`, templates.
+- Price and time scales: `setPriceFormatter`, `setVolumeFormatter`, `setTimeFormatter`,
+  `setPriceFormat`, `setPriceScaleMargins`, `setPriceRange`, `setVisibleRange(from, to, { priceLow,
+  priceHigh })`, `setPriceScaleInverted`, `setPriceScaleSide`, indexed scale, `setRightOffset`,
+  `setBarSpacing`, `setMinBarSpacing`, `setTimeScrollLocked`, `setFixedEdges`,
+  `setSeriesPriceScale`.
+- Sessions: `setSessions`, `setSessionIntervals`, `setTimezone` (time labels use each bar's own
+  offset across daylight-saving changes), session breaks, out-of-session shading and hiding.
+- On-chart watermark: `setWatermark({ text, image, position, ... })`.
+- Order flow: Session Volume Profile, CVD Profile, statistics table on candle charts, bar replay
+  (`startReplay`, `replayStep`, `replayPlay`, `replayStop`), `pushTrades`.
+- Orderbook and DOM: book delta mode, imbalance with a book read, quantity units
+  (`setQtyUnits`), Time & Sales print merging and large-print filter.
+- `createBookFeed()`: one order book from a snapshot plus level updates, with gap detection, feeding
+  Orderbook, DOM Ladder and Tick Stream.
+- Marks: bar marks and time-scale marks with click events and hover cards. Data window:
+  `getDataWindow`, `onDataWindowChange`. Legend: `setLegendOptions`, `getLegendData`.
+  Multi-chart sync: `createChartSync({ crosshair, timeRange, symbol, interval })`.
+
+### Changed
+
+- Price-axis labels under a tag (last price, crosshair, alerts, sub-pane tags) are hidden instead
+  of drawn underneath it.
+- New horizontal lines span the whole pane. Saved horizontal lines still load as before.
+- Chart-pattern labels sit outside each vertex, with ratio labels at the leg midpoints.
+- The vertical grid follows the time-axis labels in every time zone.
+
+### Fixed
+
+- Undo after a cancelled placement no longer stops on an empty step.
+- Drawing props and points read back exactly (no float rounding).
+- The date label at midnight on the time axis is shown again.
+
+
+---
+
 ## 2.4.1 — Grace period per key
 
 - A paid key can carry its own grace period. Annual keys get 30 days after expiry; monthly keys keep
