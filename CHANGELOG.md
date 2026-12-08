@@ -5,6 +5,23 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.5.3 — 2026-12-08
+
+No API or engine changes.
+
+### Changed
+
+- README: the performance table is measured on the published build in a real browser with the
+  GPU on, and includes the download size. The same numbers are on the website.
+- README: the quick start appends a new bar with `appendKline` when a live message opens one and
+  updates the forming bar with `updateLastKline`.
+- README: the feature list names every chart type and the 27 classic indicators (SMA, EMA,
+  Bollinger Bands, MACD, Stochastic, …), which are included in every plan.
+- `package.json`: the description no longer mentions a native Rust crate, which is not part of
+  the package; the homepage is the documentation.
+
+---
+
 ## 2.5.2 — 2026-12-08
 
 ### Added

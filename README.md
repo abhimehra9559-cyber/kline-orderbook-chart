@@ -41,6 +41,7 @@ Other bundlers and SSR frameworks: see [Getting Started → Bundlers](https://ta
 
 ## Quick start
 
+<!-- facts:quickstart -->
 ```html
 <div style="width: 100%; height: 600px">
   <canvas id="chart" style="width: 100%; height: 100%; display: block"></canvas>
@@ -48,33 +49,46 @@ Other bundlers and SSR frameworks: see [Getting Started → Bundlers](https://ta
 ```
 
 ```javascript
-import { createChartBridge } from 'kline-orderbook-chart'
+import { createChartBridge, prefetchEngine } from 'kline-orderbook-chart'
 
-async function main() {
+prefetchEngine() // optional: start downloading the engine early
+
+async function mountChart() {
   const canvas = document.getElementById('chart')
   const chart = await createChartBridge(canvas, { licenseKey: 'YOUR_LICENSE_KEY' })
 
-  const res = await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&limit=1000')
+  const res = await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000')
   const rows = await res.json()
 
-  chart.setCandleInterval(300)            // seconds per candle
-  chart.setPrecision(1)
+  chart.setCandleInterval(3600)                // seconds per candle
+  chart.setPrecision(2)                        // price decimals
   chart.setKlines(
-    rows.map(r => r[0] / 1000),           // Unix seconds
+    rows.map(r => r[0] / 1000),                // Unix seconds
     rows.map(r => +r[1]), rows.map(r => +r[2]),
     rows.map(r => +r[3]), rows.map(r => +r[4]),
     rows.map(r => +r[5]),
   )
   chart.enableVolume()
   chart.start()
-
   new ResizeObserver(() => chart.resize()).observe(canvas.parentElement)
+
+  // Live: update the forming bar; append a new bar when its time starts
+  let lastBar = rows[rows.length - 1][0] / 1000
+  const ws = new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@kline_1h')
+  ws.onmessage = (e) => {
+    const k = JSON.parse(e.data).k
+    const t = k.t / 1000
+    if (t > lastBar) { chart.appendKline(t, +k.o, +k.h, +k.l, +k.c, +k.v); lastBar = t }
+    else chart.updateLastKline(t, +k.o, +k.h, +k.l, +k.c, +k.v)
+  }
+  return chart
 }
 
-main()
+mountChart()
 ```
+<!-- /facts:quickstart -->
 
-Live updates use `chart.updateLastKline(t, o, h, l, c, v)` for the forming bar and `chart.appendKline(...)` for a new bar. Call `chart.destroy()` when the component unmounts.
+`updateLastKline` changes the forming bar and `appendKline` adds a new one. Call `chart.destroy()` when the component unmounts.
 
 ## License keys
 
@@ -88,22 +102,25 @@ Keys are verified on the device; no network request is made. `createChartBridge`
 
 ## Features
 
+<!-- facts:features -->
 | Area | Included |
 |---|---|
-| Chart types | Candles, hollow candles, bars, footprint, Renko, TPO profile chart |
+| Chart types | Candles, hollow candles, bars, line, area, baseline, Heikin Ashi, columns, high-low, step line, line with markers; Renko, range, line break, Kagi and Point & Figure built from your bars; footprint; TPO profile chart |
 | Price scale | Linear, logarithmic, percent; localized month names and number format |
-| Order flow | Orderbook depth heatmap, footprint with stacked imbalances and a statistics table, liquidation heatmap, large trades, aggregated liquidations |
-| Oscillators | RSI |
+| Order flow | Orderbook depth heatmap, footprint with stacked imbalances and a statistics table, liquidation heatmap, large trade bubbles, aggregated liquidations |
+| Classic indicators | 27 on every plan: SMA, EMA, WMA, HMA, VWMA, MA ribbon and cross, Bollinger Bands, Keltner, Donchian, Ichimoku, Parabolic SAR, Supertrend, VWAP, MACD, Stochastic, Stochastic RSI, CCI, Williams %R, MFI, Momentum, ROC, ATR, ADX, OBV |
 | Volume and profile | Volume, Volume Heatmap, VRVP, TPO / Market Profile, CVD, VPIN |
-| Structure | EMA Structure, Gaussian VWAP Cloud, Smart Ranges |
+| Structure | RSI, EMA Structure, Gaussian VWAP Cloud, Smart Ranges |
 | Derivatives | Open Interest, Funding Rate |
-| Drawing | Basic tools on every plan; Fibonacci, positions, anchored VWAP, fixed-range profile, auto Elliott and chart patterns on Professional and above |
-| Multi-chart | Crosshair sync, visible range get / set / events, compare series, pane order and heights |
+| Drawing | Trend lines, horizontals, channels, measure tools, text, emoji, images, brush, path on every plan; Fibonacci, positions, anchored VWAP, fixed-range profile, Elliott and chart patterns on Professional and above |
+| Multi-chart | Crosshair, visible range and drawing sync, compare series, pane order and heights |
 | Custom indicators | JavaScript plugin API (Professional, Enterprise) |
 | Side panels | Orderbook · Depth Profile, DOM Ladder with click trading, Tick Stream, Time & Sales tape (Enterprise) |
 | Options (Enterprise) | GEX levels and profile on the chart, GEX heatmap behind the candles; GEX heatmap, gamma curve and IV surface engines |
+| Interaction | Pan, zoom, pinch, crosshair, price-alert lines, marks, tooltips; keyboard shortcuts you can limit or turn off |
+<!-- /facts:features -->
 
-The library renders data you supply; it does not include market data, application UI (toolbars, settings dialogs, symbol search) or alert delivery. MACD, Stochastic and Bollinger Bands are not built in; they can be written with the custom indicator API.
+The library renders data you supply; it does not include market data, application UI (toolbars, settings dialogs, symbol search) or alert delivery.
 
 ## Screenshot
 
@@ -178,16 +195,22 @@ The package ships `index.d.ts`. The methods declared there are the supported API
 
 ## Performance
 
-Measured with the built-in benchmark suite on an Apple M-series Mac in Chrome, 10,000 candles:
+<!-- facts:performance -->
+Measured on Apple M4 in Chrome 158 with the GPU on, version 2.5.3. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
 
 | Measurement | Result |
 |---|---|
-| Engine start | 6 ms |
-| First render, 50,000 candles | 9.1 ms |
-| Render frame with volume and two indicators | 0.10 ms |
-| Pan / zoom / crosshair frame | 0.11 ms |
-| Live candle update | 1.4 ms |
-| Heatmap column update | 0.17 ms |
+| Download, engine and JavaScript (gzip / brotli) | 2.4 MB / 1.8 MB |
+| Engine start: download from a local server and compile | 86 ms |
+| First load of 50,000 bars, through the first frame | 35 ms |
+| Frame, 100,000 bars loaded, default view | 0.2 ms |
+| Frame with volume, RSI and EMA Structure | 0.1 ms |
+| Pan frame | 0.2 ms |
+| Crosshair frame | < 0.1 ms |
+| Live candle update and frame | 0.2 ms |
+| Heatmap column (400 price rows) and frame | 0.1 ms |
+| Frame with all 100,000 bars on screen (zoomed fully out) | 32 ms |
+<!-- /facts:performance -->
 
 ## Browser support
 
