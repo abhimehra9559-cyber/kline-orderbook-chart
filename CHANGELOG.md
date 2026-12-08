@@ -5,6 +5,73 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.5.2 — 2026-12-08
+
+### Added
+
+- Drawing identity: every drawing has a stable `uid` string, on `getDrawing`, `listDrawings` and
+  every drawing event. It survives `exportDrawingsJson` / `importDrawingsJson`, `saveChartState` /
+  `loadChartState` (merge too), undo / redo and `createChartSync`; a clone gets a new one.
+- `createDrawing(type, points, props, pane, { uid, meta })` sets your own unique uid and a JSON
+  metadata object (4 KB max). New `getDrawingByUid(uid)`, `setDrawingMeta(id, meta | null)` and a
+  `'meta'` drawing event.
+- `drawingValueAt(id, time)`: the price of a trend line, ray, extended line, horizontal line or
+  ray, channel edge, regression line or pitchfork line at a time, extended parts and times past
+  the last bar included. It matches the line as drawn on log and percent scales; channels return
+  every edge, highest first, in `values`.
+- Price alert lines accept `label`, `color`, `lineStyle` (`'solid' | 'dashed' | 'dotted'`) and
+  `lineWidth` (1–4). New `onPriceAlertClick(cb)` and `onPriceAlertContextMenu(cb)` give
+  `(handle, e)` with the pointer position, price, time and the line's price; a right-click on a
+  line suppresses the browser menu. `isPriceAlertDragging()` is now in the typings.
+- `addChartListener` events carry what is under the pointer: `alertHandle`, `mark` (bar or
+  timescale mark) and `tradingLine` (order, position or execution line and the part hit), each
+  `null` when nothing is there.
+- Keyboard: new `keyboard` option (`false`, or `{ enabled, keys, scope, onKeyDown }`) and
+  `setKeyboardEnabled` / `setKeyboardOptions` / `getKeyboardOptions` to turn off, limit or veto the
+  chart's shortcuts.
+- Touch: a long press raises `contextmenu` on the chart and on the drawing under the finger, with
+  `pointerType: 'touch'`; `longPressContextMenu: false` / `setLongPressContextMenu(false)` turns
+  it off.
+- `setCrosshairVisible(on)` / `isCrosshairVisible()` hide the crosshair lines, axis tags and
+  quick-trade button; tooltips and crosshair events keep working. Saved in the chart state.
+- `drawingDefaultsStorage: 'local' | 'none'`, `getAllDefaultDrawingProps()` and
+  `setAllDefaultDrawingProps(map)` to keep drawing defaults on your own server.
+- `footprintPrependEmpty(count)` is public: call it after `prependKlines` when you write footprint
+  rows yourself with `footprintSetBar`.
+- `createBookFeed`: new `checksum` option and `meta.checksum` (a mismatch reaches `onGap` with
+  `reason: 'checksum'`), `tickSize` to key levels on whole ticks, `maxPending`, `seq` / `pending`,
+  and function targets for running the feed in a worker.
+- Orderbook: `resetBookDelta()` restarts the book-delta window and baseline.
+
+### Changed
+
+- `createBookFeed` accepts Binance spot and futures depth out of the box (updates before the
+  snapshot are held and replayed, and the first update may overlap it), OKX sequence resets and
+  no-change messages, and Bybit `u = 1` snapshots, without reporting a gap. Pushes are about 20 %
+  cheaper.
+- `importDrawingsJson` keeps the numeric id of a drawing whose uid is already on the chart, so a
+  reload reports edits instead of remove + create.
+- `createChartSync` keeps a stable drawing id on every chart and fires precise drawing events
+  there instead of remove + create for every drawing. It now also shares edits that change only a
+  drawing's props (Fibonacci levels, extend, fill, labels).
+
+### Fixed
+
+- Typings: the session-profile spec is `SessionProfileSpec`, so `regular` is no longer required in
+  `SessionVolumeProfileOptions.session` and `CvdProfileOptions.session`.
+- Arrow keys no longer move the chart while a `<select>` has focus.
+- `saveChartState()` no longer stores bar and timescale marks, as documented: they are your data;
+  set them again after a load. Their display options are still saved.
+
+### License
+
+- LICENSE version of 8 December 2026: no limit on developers, end users or traffic; Enterprise
+  keys for any number of domains, wildcards included; a perpetual key for the last version if the
+  library is discontinued; renewal keeps the features of the plan first bought; the LICENSE takes
+  precedence over the website terms.
+
+---
+
 ## 2.5.1 — 2026-12-07
 
 ### Added
