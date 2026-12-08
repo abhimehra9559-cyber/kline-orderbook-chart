@@ -1,7 +1,7 @@
 KLINE-ORDERBOOK-CHART — COMMERCIAL SOFTWARE LICENSE
 
 Copyright (c) 2025-2026 TapeDelta Technologies. All rights reserved.
-License version of 8 December 2026, revision 2.
+License version of 9 December 2026.
 
 This license governs the use of the kline-orderbook-chart software, including
 its JavaScript files, engine binaries, type declarations and documentation
@@ -35,11 +35,21 @@ its JavaScript files, engine binaries, type declarations and documentation
       Applications that provide analytics, screeners, signals or alerts of
       their own.
 
-   A License Key places no limit on the number of developers, end users,
-   sessions, page views or traffic of the Applications. An Enterprise License
-   Key may list any number of domains, including wildcard entries such as
-   *.example.com, and Licensor issues separate License Keys for development,
-   staging and each platform on request at no extra charge.
+   Each License Key covers one Application. Each further Application needs
+   its own License Key. A License Key places no limit on the number of end
+   users, sessions, page views or traffic of its Application. The plan limits
+   the number of developers who work with the Software and the number of
+   domain entries in a web License Key: one developer and one domain for
+   Standard, five developers and three domains for Professional, ten
+   developers and five domains for Enterprise. A wildcard entry such as
+   *.example.com counts as one domain. For the same Application, Licensor
+   issues separate License Keys for development, staging and each platform of
+   the plan on request at no extra charge.
+
+   A Licensee that is, or builds the Application for, a broker, an exchange
+   or trading venue, a proprietary trading firm, or another firm licensed or
+   regulated by a financial services authority, needs an Enterprise License
+   Key under a written agreement with Licensor.
 
    Development and testing in a browser on localhost, 127.0.0.1 and [::1]
    need no domain in the License Key. Desktop and mobile Applications require

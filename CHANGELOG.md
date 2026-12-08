@@ -5,6 +5,21 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.5.5 — 2026-12-09
+
+No API or engine changes.
+
+### License
+
+- LICENSE version of 9 December 2026: each license covers one application; each further
+  application needs its own license. Per license: one developer and one domain on Standard, five
+  developers and three domains on Professional, ten developers and five domains on Enterprise (a
+  wildcard counts as one domain). No limit on end users or traffic. Brokers, exchanges and trading
+  venues, prop firms and other regulated financial firms license the library under an Enterprise
+  agreement.
+
+---
+
 ## 2.5.4 — 2026-12-08
 
 No API or engine changes.
