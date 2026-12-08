@@ -5,6 +5,17 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.5.6 — 2026-12-09
+
+No API or engine changes.
+
+### License
+
+- LICENSE revision 2 of 9 December 2026: the licensor is the individual trading as Tape Delta; the
+  library website is https://tapedelta.io.
+
+---
+
 ## 2.5.5 — 2026-12-09
 
 No API or engine changes.

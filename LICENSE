@@ -1,7 +1,7 @@
 KLINE-ORDERBOOK-CHART — COMMERCIAL SOFTWARE LICENSE
 
-Copyright (c) 2025-2026 TapeDelta Technologies. All rights reserved.
-License version of 9 December 2026.
+Copyright (c) 2025-2026 Tape Delta. All rights reserved.
+License version of 9 December 2026, revision 2.
 
 This license governs the use of the kline-orderbook-chart software, including
 its JavaScript files, engine binaries, type declarations and documentation
@@ -9,7 +9,8 @@ its JavaScript files, engine binaries, type declarations and documentation
 
 1. DEFINITIONS
 
-   "Licensor" means TapeDelta Technologies, contact support@tapedelta.com.
+   "Licensor" means the individual trading as Tape Delta, contact
+   support@tapedelta.com.
    "Licensee" means the person or organization that obtains a License Key or
    uses the Software under section 4.
    "License Key" means the signed key issued by Licensor for a plan
@@ -185,4 +186,4 @@ its JavaScript files, engine binaries, type declarations and documentation
 14. CONTACT
 
    Licensing and support: support@tapedelta.com
-   Website: https://tapedelta.com
+   Website: https://tapedelta.io
