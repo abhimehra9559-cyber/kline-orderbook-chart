@@ -1,12 +1,11 @@
 {
   "name": "kline-orderbook-chart",
-  "version": "0.1.0",
   "private": true,
-  "description": "Candlestick chart with built-in orderbook heatmap, footprint chart, and liquidation heatmap. Native high-performance engine.",
-  "homepage": "https://github.com/PhamNhinh/kline-orderbook-chart",
+  "description": "Repository of the kline-orderbook-chart npm package: README, changelog, license and a demo app. Install from npm: npm install kline-orderbook-chart.",
+  "homepage": "https://tapedelta.com/docs/charting-library/getting-started",
   "repository": {
     "type": "git",
-    "url": "https://github.com/PhamNhinh/kline-orderbook-chart.git"
+    "url": "https://github.com/tapedelta/kline-orderbook-chart.git"
   },
   "keywords": [
     "orderbook-heatmap",

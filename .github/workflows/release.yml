@@ -1,5 +1,6 @@
-name: Create Release
+name: GitHub Release
 
+# A tag vX.Y.Z (pushed by the npm release) becomes a GitHub Release with that version's CHANGELOG entry.
 on:
   push:
     tags:
@@ -14,36 +15,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Package demo project
+      - name: Release notes from CHANGELOG.md
         run: |
-          cd examples/quick-start
-          zip -r ../../kline-orderbook-chart-demo.zip . -x "node_modules/*" "dist/*" ".DS_Store" "package-lock.json"
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" 'index($0, "## " v " ") == 1 { f = 1; next } f && /^## / { exit } f && !/^---$/' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "No CHANGELOG entry for $v"; exit 1; }
+          printf '\nInstall: `npm install kline-orderbook-chart@%s`\n\nDocumentation: https://tapedelta.com/docs/charting-library/getting-started\n' "$v" >> notes.md
 
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
-          files: kline-orderbook-chart-demo.zip
-          body: |
-            ## Quick Start
-
-            Download `kline-orderbook-chart-demo.zip`, then:
-
-            ```bash
-            unzip kline-orderbook-chart-demo.zip
-            cd quick-start
-            npm install
-            npm run dev
-            ```
-
-            Open http://localhost:3000 to see the chart.
-
-            ## Live Demo
-
-            Full experience with real market data: [app.mrd-indicators.com/trading/chart-terminal](https://app.mrd-indicators.com/trading/chart-terminal)
-
-            ## Install via npm
-
-            ```bash
-            npm install kline-orderbook-chart
-            ```
+          name: ${{ github.ref_name }}
+          body_path: notes.md
+          make_latest: true
