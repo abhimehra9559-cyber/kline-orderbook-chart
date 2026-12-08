@@ -1,7 +1,7 @@
 KLINE-ORDERBOOK-CHART — COMMERCIAL SOFTWARE LICENSE
 
 Copyright (c) 2025-2026 TapeDelta Technologies. All rights reserved.
-License version of 8 December 2026.
+License version of 8 December 2026, revision 2.
 
 This license governs the use of the kline-orderbook-chart software, including
 its JavaScript files, engine binaries, type declarations and documentation
@@ -92,15 +92,13 @@ its JavaScript files, engine binaries, type declarations and documentation
    Each paid License Key is bought with a one-time payment for a period of one
    month or one year. It does not renew automatically, and no further payment
    is taken without a new purchase. Licensor emails a reminder 14 days and 3
-   days before the expiry date. A License Key for the same plan and billing
-   period bought before, or within the grace period after, the expiry of the
-   previous one costs the price paid for the previous one, never more than
-   the list price. A License Key bought while the previous one for the same
-   plan is still valid starts at the previous expiry date. A renewal made this
-   way keeps every feature the plan included when Licensee first bought it,
-   even if Licensor later moves a feature to another plan or to an add-on.
-   Fees are non-refundable, except for a duplicate charge, a billing error by
-   Licensor, or where applicable law requires a refund.
+   days before the expiry date. A renewal is a new purchase at the list price
+   at the time of purchase, with the features the plan includes at that time.
+   A License Key bought while the previous one for the same plan is still
+   valid starts at the previous expiry date. A change of prices or plans does
+   not affect a License Key already issued, which keeps its features until it
+   expires. Fees are non-refundable, except for a duplicate charge, a billing
+   error by Licensor, or where applicable law requires a refund.
 
    Licensor issues an invoice in US dollars for each purchase, to the legal
    name and billing details Licensee records on its account, and a payment

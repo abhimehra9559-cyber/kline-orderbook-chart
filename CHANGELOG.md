@@ -5,6 +5,18 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.5.4 — 2026-12-08
+
+No API or engine changes.
+
+### License
+
+- LICENSE revision 2 of 8 December 2026: a renewal is a new purchase at the list price at that
+  time, with the plan's features at that time. A change of prices or plans does not affect a key
+  already issued, which keeps its features until it expires.
+
+---
+
 ## 2.5.3 — 2026-12-08
 
 No API or engine changes.
@@ -84,8 +96,7 @@ No API or engine changes.
 
 - LICENSE version of 8 December 2026: no limit on developers, end users or traffic; Enterprise
   keys for any number of domains, wildcards included; a perpetual key for the last version if the
-  library is discontinued; renewal keeps the features of the plan first bought; the LICENSE takes
-  precedence over the website terms.
+  library is discontinued; the LICENSE takes precedence over the website terms.
 
 ---
 
